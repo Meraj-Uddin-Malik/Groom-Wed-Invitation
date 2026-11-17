@@ -1,0 +1,4885 @@
+
+===== public/invitation.css =====
+
+---
+878:   font-size: 18px;
+879: }
+880: 
+881: 
+882: /* ========================================
+883:    STORY
+884: ======================================== */
+885: 
+886: .story {
+887:   position: relative;
+888: 
+889:   background: #faf7ef;
+890: }
+891: 
+892: .story::before {
+893:   content: "";
+894: 
+895:   display: block;
+896: 
+897:   width: 1px;
+898:   height: 54px;
+899: 
+900:   margin:
+901:     -55px auto 50px;
+902: 
+903:   background: #b59561;
+904: }
+905: 
+906: .story .section-copy {
+907:   max-width: 365px;
+908: }
+909: 
+910: .story #countdown-label {
+911:   padding-top: 12px;
+912: 
+913:   color: #886d47;
+914: 
+915:   letter-spacing: .13em;
+916: }
+917: 
+918: 
+919: /* ========================================
+920:    COUNTDOWN
+921: ======================================== */
+922: 
+923: .countdown {
+924:   display: flex;
+925: 
+926:   justify-content: center;
+927: 
+928:   gap: 8px;
+929: 
+930:   max-width: 390px;
+931: 
+932:   margin:
+933:     30px auto 0;
+934: }
+935: 
+936: .countdown div {
+937:   flex: 1;
+938: 
+939:   padding:
+940:     12px 3px;
+941: 
+942:   border:
+943:     1px solid #c6ad80;
+944: 
+945:   background: #fffaf0;
+946: }
+947: 
+948: .countdown strong {
+949:   display: block;
+950: 
+951:   color: var(--forest);
+952: 
+953:   font-family:
+954:     "Cormorant Garamond",
+955:     serif;
+956: 
+957:   font-size: 36px;
+958: 
+959:   line-height: 1;
+960: }
+961: 
+962: .countdown small {
+963:   font-size: 10px;
+964: 
+965:   letter-spacing: .12em;
+966: 
+967:   text-transform: uppercase;
+968: }
+969: 
+970: 
+971: /* ========================================
+972:    SCRATCH SECTION
+973: ======================================== */
+974: 
+975: .scratch-section {
+976:   background: #efe8d9;
+
+---
+1401: /* ========================================
+1402:    SCROLL ANIMATIONS
+1403: ======================================== */
+1404: 
+1405: .motion-ready
+1406: .story .section-title,
+1407: 
+1408: .motion-ready
+1409: .scratch-section
+1410: .section-title,
+1411: 
+1412: .motion-ready
+1413: .events >
+1414: .section-title,
+1415: 
+1416: .motion-ready
+1417: .rsvp >
+1418: .section-title,
+1419: 
+1420: .motion-ready
+1421: .event,
+1422: 
+1423: .motion-ready
+1424: .rsvp-form,
+1425: 
+1426: .motion-ready
+1427: .scratch-wrap {
+1428:   opacity: 0;
+1429: 
+1430:   transform:
+1431:     translateY(26px);
+1432: 
+1433:   transition:
+1434:     opacity .8s ease,
+1435:     transform .8s
+1436:     cubic-bezier(.2, .7, .2, 1);
+1437: }
+1438: 
+
+---
+1767: 
+1768:   .section-title {
+1769:     font-size: 56px;
+1770:   }
+1771: 
+1772:   .story,
+1773:   .scratch-section,
+1774:   .events,
+1775:   .rsvp {
+1776:     padding-left:
+1777:       20px !important;
+1778: 
+1779:     padding-right:
+1780:       20px !important;
+1781:   }
+1782: 
+1783:   /* Mobile-first compact story */
+1784:   .story::before {
+1785:     height: 32px;
+1786:     margin: -32px auto 28px;
+1787:   }
+1788: 
+1789:   .story .section-copy {
+1790:     max-width: 330px;
+1791:     line-height: 1.65;
+1792:   }
+1793: 
+1794:   .story #countdown-label {
+1795:     padding-top: 8px;
+1796:   }
+1797: 
+1798:   .story .countdown {
+1799:     gap: 6px;
+1800:     margin-top: 20px;
+1801:   }
+1802: 
+1803:   .story .countdown div {
+1804:     padding: 9px 3px;
+1805:   }
+1806: 
+1807:   .story .countdown strong {
+1808:     font-size: 31px;
+1809:   }
+1810: 
+1811:   .story .countdown small {
+1812:     font-size: 9px;
+1813:     letter-spacing: .09em;
+1814:   }
+1815: 
+1816:   .event {
+1817:     max-width: 100%;
+1818: 
+1819:     padding:
+1820:       31px
+1821:       26px
+1822:       27px;
+1823:   }
+1824: 
+1825:   .event h3 {
+
+---
+1873: 
+1874:   .event h3 {
+1875:     font-size: 48px;
+1876:   }
+1877: 
+1878:   .rsvp-form {
+1879:     padding:
+1880:       23px
+1881:       18px;
+1882:   }
+1883: 
+1884:   .scratch-wrap {
+1885:     padding:
+1886:       50px
+1887:       25px;
+1888:   }
+1889: 
+1890:   .scratch-wrap strong {
+1891:     font-size: 28px;
+1892:   }
+
+---
+1917:   .env-panel {
+1918:     transition: none !important;
+1919:   }
+1920: 
+1921:   .motion-ready
+1922:   .story .section-title,
+1923: 
+1924:   .motion-ready
+1925:   .scratch-section
+1926:   .section-title,
+1927: 
+1928:   .motion-ready
+1929:   .events >
+1930:   .section-title,
+1931: 
+1932:   .motion-ready
+1933:   .rsvp >
+1934:   .section-title,
+1935: 
+1936:   .motion-ready
+1937:   .event,
+1938: 
+1939:   .motion-ready
+1940:   .rsvp-form,
+1941: 
+1942:   .motion-ready
+1943:   .scratch-wrap {
+1944:     opacity: 1;
+1945: 
+1946:     transform: none;
+1947:   }
+1948: }
+1949: 
+1950: 
+1951: /* =========================================================
+1952:    PREMIUM OPENING REDESIGN
+1953: ========================================================= */
+1954: 
+
+---
+3969:   .hero .card > * {
+3970:     top: -6px;
+3971:   }
+3972: }
+3973: 
+3974: /* STORY — ELEGANT TEXT REVEAL */
+3975: .story.in-view .eyebrow,
+3976: .story.in-view .section-title,
+3977: .story.in-view .divider,
+3978: .story.in-view .section-copy,
+3979: .story.in-view .wedding-countdown {
+3980:   animation: weddingTextReveal 0.85s ease both;
+3981: }
+3982: 
+3983: .story.in-view .section-title {
+3984:   animation-delay: 0.12s;
+3985: }
+3986: 
+3987: .story.in-view .divider {
+3988:   animation-delay: 0.22s;
+3989: }
+3990: 
+3991: .story.in-view .section-copy {
+3992:   animation-delay: 0.32s;
+3993: }
+3994: 
+3995: .story.in-view .wedding-countdown {
+3996:   animation-delay: 0.45s;
+3997: }
+3998: 
+3999: @keyframes weddingTextReveal {
+4000:   from {
+4001:     opacity: 0;
+4002:     transform: translateY(18px);
+4003:   }
+4004: 
+4005:   to {
+4006:     opacity: 1;
+4007:     transform: translateY(0);
+4008:   }
+4009: }
+
+---
+12539:     font-size: clamp(29px, 8vw, 38px) !important;
+12540:   }
+12541: }
+12542: 
+12543: /* =========================================================
+12544:    PRIVACY REQUEST + FINAL CLOSING
+12545:    ========================================================= */
+12546: 
+12547: .privacy-request,
+12548: .final-closing {
+12549:   position: relative;
+12550:   overflow: hidden;
+12551:   text-align: center;
+12552: }
+12553: 
+12554: .privacy-request {
+12555:   padding: 88px 24px;
+12556:   background:
+12557:     radial-gradient(circle at 50% 10%, rgba(196, 161, 101, 0.08), transparent 34%),
+12558:     #f7f2e8;
+12559: }
+12560: 
+12561: .privacy-inner,
+12562: .closing-inner {
+12563:   position: relative;
+12564:   z-index: 1;
+12565:   width: min(100%, 430px);
+12566:   margin: 0 auto;
+12567: }
+12568: 
+12569: .privacy-ornament {
+12570:   margin-bottom: 25px;
+12571:   color: #b29461;
+12572:   font-family: "Cormorant Garamond", serif;
+12573:   font-size: 16px;
+12574:   opacity: 0.7;
+12575: }
+12576: 
+12577: .privacy-ornament-bottom {
+12578:   margin: 31px 0 0;
+12579:   font-size: 24px;
+12580: }
+12581: 
+12582: .privacy-icon {
+12583:   position: relative;
+12584:   display: grid;
+12585:   width: 58px;
+12586:   height: 58px;
+12587:   margin: 0 auto 27px;
+12588:   place-items: center;
+12589:   border: 1px solid rgba(160, 126, 72, 0.38);
+12590:   border-radius: 50%;
+12591:   color: #917349;
+12592: }
+12593: 
+12594: .privacy-icon::before {
+12595:   content: "";
+12596:   width: 22px;
+12597:   height: 15px;
+12598:   border: 1.5px solid currentColor;
+12599:   border-radius: 4px;
+12600: }
+12601: 
+12602: .privacy-icon::after {
+12603:   content: "";
+12604:   position: absolute;
+12605:   width: 7px;
+12606:   height: 7px;
+12607:   border: 1.5px solid currentColor;
+12608:   border-radius: 50%;
+12609: }
+12610: 
+12611: .privacy-icon span {
+12612:   position: absolute;
+12613:   top: 16px;
+12614:   left: 13px;
+12615:   width: 32px;
+12616:   height: 1px;
+12617:   overflow: hidden;
+12618:   background: #917349;
+12619:   font-size: 0;
+12620:   transform: rotate(-43deg);
+12621:   transform-origin: center;
+12622: }
+12623: 
+12624: .privacy-request .section-title {
+12625:   margin-bottom: 20px;
+12626:   font-style: italic;
+12627: }
+12628: 
+12629: .privacy-divider,
+12630: .closing-divider {
+12631:   display: flex;
+12632:   width: min(210px, 65%);
+12633:   margin: 0 auto 28px;
+12634:   align-items: center;
+12635:   justify-content: center;
+12636:   gap: 12px;
+12637: }
+12638: 
+12639: .privacy-divider span,
+12640: .closing-divider span {
+12641:   width: 62px;
+12642:   height: 1px;
+12643:   background: linear-gradient(90deg, transparent, rgba(179, 143, 82, 0.65));
+12644: }
+12645: 
+12646: .privacy-divider span:last-child,
+12647: .closing-divider span:last-child {
+12648:   transform: scaleX(-1);
+12649: }
+12650: 
+12651: .privacy-divider b,
+12652: .closing-divider b {
+12653:   color: #b28e53;
+12654:   font-size: 9px;
+12655:   font-weight: 400;
+12656: }
+12657: 
+12658: .privacy-request .section-copy {
+12659:   margin-bottom: 16px;
+12660: }
+12661: 
+12662: .privacy-request .section-copy strong {
+12663:   display: block;
+12664:   margin-top: 8px;
+12665:   color: #315442;
+12666:   font-family: "Cormorant Garamond", serif;
+12667:   font-size: 19px;
+12668:   font-weight: 600;
+12669: }
+12670: 
+12671: .privacy-note {
+12672:   max-width: 340px;
+12673:   margin: 0 auto;
+12674:   color: #7b7468;
+12675:   font-family: "Cormorant Garamond", serif;
+12676:   font-size: 16px;
+12677:   font-style: italic;
+12678:   line-height: 1.65;
+12679: }
+12680: 
+12681: 
+12682: /* FINAL CLOSING */
+12683: 
+12684: .final-closing {
+12685:   min-height: 680px;
+
+---
+12828:     opacity: 1;
+12829:     transform: translateY(0);
+12830:   }
+12831: }
+12832: 
+12833: .privacy-inner,
+12834: .closing-inner {
+12835:   animation: invitationSectionReveal 0.9s ease both;
+12836: }
+12837: 
+12838: @media (prefers-reduced-motion: reduce) {
+12839:   .privacy-inner,
+12840:   .closing-inner {
+12841:     animation: none;
+12842:   }
+12843: }
+12844: 
+12845: @media (max-width: 640px) {
+12846:   .privacy-request {
+12847:     padding: 58px 20px;
+12848:   }
+12849: 
+12850:   .final-closing {
+12851:     min-height: 0;
+12852:     padding: 68px 20px 62px;
+12853:   }
+12854: 
+12855:   .privacy-request .section-copy {
+12856:     margin-bottom: 12px;
+12857:     font-size: 15px;
+12858:     line-height: 1.65;
+12859:   }
+12860: 
+12861:   .privacy-request .privacy-ornament {
+12862:     margin-bottom: 18px;
+12863:   }
+12864: 
+12865:   .privacy-request .privacy-icon {
+12866:     width: 60px !important;
+12867:     height: 60px !important;
+12868:     margin-bottom: 20px;
+12869:   }
+12870: 
+12871:   .privacy-request .privacy-icon svg {
+12872:     width: 31px;
+12873:     height: 31px;
+12874:   }
+12875: 
+12876:   .privacy-request .section-title {
+12877:     margin-bottom: 15px;
+12878:   }
+12879: 
+12880:   .privacy-request .privacy-divider {
+12881:     margin-bottom: 20px;
+12882:   }
+12883: 
+12884:   .privacy-request .section-copy strong {
+12885:     margin-top: 6px;
+12886:     font-size: 18px;
+12887:   }
+12888: 
+12889:   .privacy-request .privacy-note {
+12890:     font-size: 15px;
+12891:     line-height: 1.55;
+12892:   }
+12893: 
+12894:   .privacy-request .privacy-ornament-bottom {
+12895:     margin-top: 22px;
+12896:   }
+12897: 
+12898:   .closing-prayer {
+12899:     font-size: 17px;
+12900:   }
+12901: }
+12902: 
+12903: 
+12904: /* =========================================================
+12905:    SECTION 12 + 13 — PREMIUM REVEAL UPGRADE
+12906:    ========================================================= */
+12907: 
+12908: /* Disable previous load-time reveal */
+12909: .privacy-inner,
+12910: .closing-inner {
+12911:   animation: none !important;
+12912: }
+12913: 
+12914: /* ---------- Scroll reveal base ---------- */
+12915: 
+12916: .privacy-request .privacy-icon,
+12917: .privacy-request .eyebrow,
+12918: .privacy-request .section-title,
+12919: .privacy-request .privacy-divider,
+12920: .privacy-request .section-copy,
+12921: .privacy-request .privacy-note,
+12922: .privacy-request .privacy-ornament,
+12923: .final-closing .closing-flourish,
+12924: .final-closing .eyebrow,
+12925: .final-closing .closing-title span,
+12926: .final-closing .closing-title strong,
+12927: .final-closing .closing-divider,
+12928: .final-closing .closing-prayer,
+12929: .final-closing .closing-couple,
+12930: .final-closing .closing-monogram,
+12931: .final-closing .closing-thanks {
+12932:   opacity: 0;
+12933:   transform: translateY(20px);
+12934:   transition:
+12935:     opacity 0.85s cubic-bezier(.22, 1, .36, 1),
+12936:     transform 0.85s cubic-bezier(.22, 1, .36, 1);
+12937: }
+12938: 
+12939: /* ---------- Privacy ---------- */
+12940: 
+12941: .privacy-request.is-visible .privacy-ornament {
+12942:   opacity: .65;
+12943:   transform: translateY(0);
+12944:   transition-delay: .05s;
+12945: }
+12946: 
+12947: .privacy-request.is-visible .privacy-icon {
+12948:   opacity: 1;
+12949:   transform: translateY(0);
+12950:   transition-delay: .14s;
+12951: }
+12952: 
+12953: .privacy-request.is-visible .eyebrow {
+12954:   opacity: 1;
+12955:   transform: translateY(0);
+12956:   transition-delay: .24s;
+12957: }
+12958: 
+12959: .privacy-request.is-visible .section-title {
+12960:   opacity: 1;
+12961:   transform: translateY(0);
+12962:   transition-delay: .34s;
+12963: }
+12964: 
+12965: .privacy-request.is-visible .privacy-divider {
+12966:   opacity: 1;
+12967:   transform: translateY(0);
+12968:   transition-delay: .43s;
+12969: }
+12970: 
+12971: .privacy-request.is-visible .section-copy {
+12972:   opacity: 1;
+12973:   transform: translateY(0);
+12974:   transition-delay: .52s;
+12975: }
+12976: 
+12977: .privacy-request.is-visible .privacy-note {
+12978:   opacity: 1;
+12979:   transform: translateY(0);
+12980:   transition-delay: .63s;
+12981: }
+12982: 
+12983: 
+12984: /* Premium camera medallion */
+12985: 
+12986: .privacy-icon {
+12987:   isolation: isolate;
+12988:   box-shadow:
+12989:     0 0 0 7px rgba(178, 148, 94, .035),
+12990:     0 10px 35px rgba(95, 75, 42, .05);
+12991: }
+12992: 
+12993: .privacy-icon::before,
+12994: .privacy-icon::after,
+12995: .privacy-icon span {
+12996:   z-index: 2;
+12997: }
+12998: 
+12999: .privacy-icon::after {
+13000:   box-shadow: 0 0 0 3px #f7f2e8;
+13001: }
+13002: 
+13003: .privacy-request.is-visible .privacy-icon {
+13004:   animation: privacyMedallionGlow 4s ease-in-out 1.1s infinite;
+13005: }
+13006: 
+13007: @keyframes privacyMedallionGlow {
+13008:   0%,
+13009:   100% {
+13010:     box-shadow:
+13011:       0 0 0 7px rgba(178, 148, 94, .035),
+13012:       0 10px 35px rgba(95, 75, 42, .05);
+13013:   }
+13014: 
+13015:   50% {
+13016:     box-shadow:
+13017:       0 0 0 11px rgba(178, 148, 94, .055),
+13018:       0 0 34px rgba(178, 148, 94, .12);
+13019:   }
+13020: }
+13021: 
+13022: 
+13023: /* Privacy background detail */
+13024: 
+13025: .privacy-request::before,
+13026: .privacy-request::after {
+13027:   content: "❦";
+13028:   position: absolute;
+13029:   color: rgba(166, 132, 76, .09);
+13030:   font-family: "Cormorant Garamond", serif;
+13031:   font-size: 105px;
+13032:   pointer-events: none;
+13033: }
+13034: 
+13035: .privacy-request::before {
+13036:   top: 10px;
+13037:   left: -25px;
+13038:   transform: rotate(-30deg);
+13039: }
+13040: 
+13041: .privacy-request::after {
+13042:   right: -25px;
+13043:   bottom: 5px;
+13044:   transform: rotate(150deg);
+13045: }
+13046: 
+13047: 
+13048: /* ---------- Closing ---------- */
+13049: 
+13050: .final-closing.is-visible .closing-flourish {
+13051:   opacity: .8;
+13052:   transform: translateY(0);
+13053:   transition-delay: .08s;
+13054: }
+13055: 
+
+---
+13235: 
+13236: 
+13237: /* Mobile polish */
+13238: 
+13239: @media (max-width: 640px) {
+13240:   .privacy-request::before,
+13241:   .privacy-request::after {
+13242:     font-size: 85px;
+13243:   }
+13244: 
+13245:   .final-closing::before,
+13246:   .final-closing::after {
+13247:     font-size: 95px;
+13248:   }
+13249: 
+13250:   .final-closing .closing-glow {
+13251:     width: 280px;
+13252:     height: 280px;
+13253:   }
+13254: }
+13255: 
+13256: 
+13257: /* Accessibility */
+13258: 
+13259: @media (prefers-reduced-motion: reduce) {
+13260:   .privacy-request *,
+13261:   .final-closing * {
+13262:     animation: none !important;
+13263:     transition: none !important;
+13264:   }
+13265: 
+13266:   .privacy-request .privacy-icon,
+13267:   .privacy-request .eyebrow,
+13268:   .privacy-request .section-title,
+13269:   .privacy-request .privacy-divider,
+13270:   .privacy-request .section-copy,
+13271:   .privacy-request .privacy-note,
+13272:   .privacy-request .privacy-ornament,
+13273:   .final-closing .closing-flourish,
+13274:   .final-closing .eyebrow,
+13275:   .final-closing .closing-title span,
+13276:   .final-closing .closing-title strong,
+13277:   .final-closing .closing-divider,
+13278:   .final-closing .closing-prayer,
+13279:   .final-closing .closing-couple,
+13280:   .final-closing .closing-monogram,
+13281:   .final-closing .closing-thanks {
+13282:     opacity: 1 !important;
+13283:     transform: none !important;
+13284:   }
+13285: }
+13286: 
+13287: 
+13288: /* =========================================================
+13289:    FAMILY ELDERS + GUEST RECEIVING
+13290:    ========================================================= */
+13291: 
+13292: .receiving-section {
+13293:   position: relative;
+13294:   overflow: hidden;
+13295:   padding: 90px 22px;
+13296:   text-align: center;
+13297:   background:
+13298:     radial-gradient(circle at 50% 0%, rgba(178, 145, 86, .09), transparent 30%),
+13299:     #fbf7ef;
+13300: }
+13301: 
+13302: .receiving-inner {
+13303:   position: relative;
+13304:   z-index: 1;
+13305:   width: min(100%, 430px);
+13306:   margin: 0 auto;
+13307: }
+13308: 
+13309: .receiving-top-ornament,
+13310: .receiving-bottom-ornament {
+13311:   color: #b08c53;
+13312:   font-family: "Cormorant Garamond", serif;
+13313:   font-size: 27px;
+13314:   opacity: .7;
+13315: }
+13316: 
+13317: .receiving-top-ornament {
+13318:   margin-bottom: 25px;
+13319: }
+13320: 
+13321: .receiving-bottom-ornament {
+13322:   margin-top: 34px;
+13323: }
+13324: 
+13325: .receiving-section .section-title {
+13326:   margin-bottom: 20px;
+13327:   font-style: italic;
+13328: }
+13329: 
+13330: .receiving-divider {
+13331:   display: flex;
+13332:   width: 205px;
+13333:   margin: 0 auto 34px;
+13334:   align-items: center;
+13335:   justify-content: center;
+13336:   gap: 12px;
+13337: }
+13338: 
+13339: .receiving-divider span {
+13340:   width: 65px;
+13341:   height: 1px;
+13342:   background: linear-gradient(
+13343:     90deg,
+13344:     transparent,
+13345:     rgba(164, 127, 69, .6)
+13346:   );
+13347: }
+13348: 
+13349: .receiving-divider span:last-child {
+13350:   transform: scaleX(-1);
+13351: }
+13352: 
+13353: .receiving-divider b {
+13354:   color: #ad884f;
+13355:   font-size: 9px;
+13356:   font-weight: 400;
+13357: }
+13358: 
+13359: 
+13360: /* Family elders */
+13361: 
+13362: .family-elders {
+13363:   position: relative;
+13364:   margin-bottom: 46px;
+13365:   padding: 26px 17px;
+13366:   border-top: 1px solid rgba(159, 126, 72, .2);
+13367:   border-bottom: 1px solid rgba(159, 126, 72, .2);
+13368: }
+13369: 
+13370: .family-label {
+13371:   display: block;
+13372:   margin-bottom: 15px;
+13373:   color: #9b7a49;
+13374:   font-size: 10px;
+13375:   font-weight: 600;
+13376:   letter-spacing: .19em;
+13377:   text-transform: uppercase;
+13378: }
+13379: 
+13380: .elder-names {
+13381:   display: flex;
+13382:   flex-wrap: wrap;
+13383:   align-items: center;
+13384:   justify-content: center;
+
+---
+13397:   font-size: 8px;
+13398:   font-style: normal;
+13399: }
+13400: 
+13401: 
+13402: /* Receiving title */
+13403: 
+13404: .receiving-heading {
+13405:   margin-bottom: 23px;
+13406: }
+13407: 
+13408: .receiving-heading > span {
+13409:   display: block;
+13410:   color: #315442;
+13411:   font-family: "Cormorant Garamond", serif;
+13412:   font-size: 25px;
+13413:   font-style: italic;
+13414:   font-weight: 600;
+13415: }
+13416: 
+13417: .receiving-heading p {
+13418:   margin: 6px 0 0;
+13419:   color: #8a8173;
+13420:   font-size: 12px;
+13421:   letter-spacing: .03em;
+13422: }
+13423: 
+13424: 
+13425: /* Receiving cards */
+13426: 
+13427: .receiving-list {
+13428:   display: grid;
+13429:   gap: 10px;
+13430: }
+13431: 
+13432: .receiving-person {
+13433:   display: flex;
+13434:   min-height: 68px;
+13435:   padding: 12px 13px 12px 18px;
+13436:   align-items: center;
+13437:   justify-content: space-between;
+13438: 
+13439:   border: 1px solid rgba(159, 126, 72, .17);
+13440:   border-radius: 15px;
+13441: 
+13442:   color: inherit;
+13443:   text-align: left;
+13444:   text-decoration: none;
+13445: 
+13446:   background:
+
+---
+13457:     transform .3s ease,
+13458:     border-color .3s ease,
+13459:     box-shadow .3s ease;
+13460: }
+13461: 
+13462: .receiving-person:active {
+13463:   transform: scale(.985);
+13464: }
+13465: 
+13466: .receiver-info {
+13467:   display: flex;
+13468:   min-width: 0;
+13469:   flex-direction: column;
+13470:   gap: 3px;
+13471: }
+13472: 
+13473: .receiver-info strong {
+13474:   color: #315442;
+13475:   font-family: "Cormorant Garamond", serif;
+13476:   font-size: 19px;
+
+---
+13502: }
+13503: 
+13504: 
+13505: /* Decorative corners */
+13506: 
+13507: .receiving-section::before,
+13508: .receiving-section::after {
+13509:   content: "❦";
+13510:   position: absolute;
+13511:   color: rgba(163, 126, 68, .07);
+13512:   font-family: "Cormorant Garamond", serif;
+13513:   font-size: 115px;
+13514:   pointer-events: none;
+13515: }
+13516: 
+13517: .receiving-section::before {
+13518:   top: 18px;
+13519:   left: -29px;
+13520:   transform: rotate(-32deg);
+13521: }
+13522: 
+13523: .receiving-section::after {
+13524:   right: -29px;
+13525:   bottom: 12px;
+13526:   transform: rotate(148deg);
+13527: }
+13528: 
+13529: 
+13530: /* =========================================================
+13531:    RECEIVING — SCROLL REVEAL
+13532:    ========================================================= */
+13533: 
+13534: .receiving-section .receiving-top-ornament,
+13535: .receiving-section .eyebrow,
+13536: .receiving-section .section-title,
+13537: .receiving-section .receiving-divider,
+13538: .receiving-section .family-elders,
+13539: .receiving-section .receiving-heading,
+13540: .receiving-section .receiving-person,
+13541: .receiving-section .receiving-bottom-ornament {
+13542:   opacity: 0;
+13543:   transform: translateY(18px);
+13544: 
+13545:   transition:
+13546:     opacity .75s cubic-bezier(.22, 1, .36, 1),
+13547:     transform .75s cubic-bezier(.22, 1, .36, 1);
+13548: }
+13549: 
+13550: .receiving-section.is-visible .receiving-top-ornament {
+13551:   opacity: .7;
+13552:   transform: none;
+13553:   transition-delay: .05s;
+13554: }
+13555: 
+13556: .receiving-section.is-visible .eyebrow {
+13557:   opacity: 1;
+13558:   transform: none;
+13559:   transition-delay: .12s;
+13560: }
+13561: 
+13562: .receiving-section.is-visible .section-title {
+13563:   opacity: 1;
+13564:   transform: none;
+13565:   transition-delay: .2s;
+13566: }
+13567: 
+13568: .receiving-section.is-visible .receiving-divider {
+13569:   opacity: 1;
+13570:   transform: none;
+13571:   transition-delay: .28s;
+13572: }
+13573: 
+13574: .receiving-section.is-visible .family-elders {
+13575:   opacity: 1;
+13576:   transform: none;
+13577:   transition-delay: .36s;
+13578: }
+13579: 
+13580: .receiving-section.is-visible .receiving-heading {
+13581:   opacity: 1;
+13582:   transform: none;
+13583:   transition-delay: .46s;
+13584: }
+13585: 
+13586: .receiving-section.is-visible .receiving-person {
+13587:   opacity: 1;
+13588:   transform: none;
+13589: }
+13590: 
+13591: .receiving-section.is-visible .receiving-person:nth-child(1) {
+13592:   transition-delay: .54s;
+13593: }
+13594: 
+13595: .receiving-section.is-visible .receiving-person:nth-child(2) {
+13596:   transition-delay: .60s;
+13597: }
+13598: 
+13599: .receiving-section.is-visible .receiving-person:nth-child(3) {
+13600:   transition-delay: .66s;
+13601: }
+13602: 
+13603: .receiving-section.is-visible .receiving-person:nth-child(4) {
+13604:   transition-delay: .72s;
+13605: }
+13606: 
+13607: .receiving-section.is-visible .receiving-person:nth-child(5) {
+13608:   transition-delay: .78s;
+13609: }
+13610: 
+13611: .receiving-section.is-visible .receiving-person:nth-child(6) {
+13612:   transition-delay: .84s;
+13613: }
+13614: 
+13615: .receiving-section.is-visible .receiving-person:nth-child(7) {
+13616:   transition-delay: .90s;
+13617: }
+13618: 
+13619: .receiving-section.is-visible .receiving-bottom-ornament {
+13620:   opacity: .7;
+13621:   transform: none;
+13622:   transition-delay: .98s;
+13623: }
+13624: 
+13625: @media (hover: hover) {
+13626:   .receiving-person:hover {
+13627:     transform: translateY(-2px);
+13628:     border-color: rgba(159, 126, 72, .35);
+13629: 
+13630:     box-shadow:
+13631:       0 12px 32px rgba(73, 58, 34, .07);
+13632:   }
+13633: }
+13634: 
+13635: @media (max-width: 640px) {
+13636:   .receiving-section {
+13637:     padding: 78px 20px;
+13638:   }
+13639: 
+13640:   .family-elders {
+13641:     margin-bottom: 40px;
+13642:   }
+13643: 
+13644:   .elder-names strong {
+13645:     font-size: 20px;
+13646:   }
+13647: 
+13648:   .receiving-section::before,
+13649:   .receiving-section::after {
+13650:     font-size: 88px;
+13651:   }
+13652: }
+13653: 
+13654: @media (prefers-reduced-motion: reduce) {
+13655:   .receiving-section * {
+13656:     transition: none !important;
+13657:     animation: none !important;
+13658:   }
+13659: 
+13660:   .receiving-section .receiving-top-ornament,
+13661:   .receiving-section .eyebrow,
+13662:   .receiving-section .section-title,
+13663:   .receiving-section .receiving-divider,
+13664:   .receiving-section .family-elders,
+13665:   .receiving-section .receiving-heading,
+13666:   .receiving-section .receiving-person,
+13667:   .receiving-section .receiving-bottom-ornament {
+13668:     opacity: 1 !important;
+13669:     transform: none !important;
+13670:   }
+13671: }
+13672: 
+13673: 
+13674: /* =========================================================
+13675:    RECEIVING — FINAL UI + ANIMATION
+13676:    ========================================================= */
+13677: 
+13678: /* Family elders always in one line */
+13679: .elder-names {
+13680:   display: flex !important;
+13681:   flex-wrap: nowrap !important;
+13682:   align-items: center;
+13683:   justify-content: center;
+13684:   gap: 6px !important;
+13685:   white-space: nowrap;
+13686: }
+13687: 
+13688: .elder-names strong {
+13689:   font-size: clamp(15px, 4.2vw, 19px) !important;
+
+---
+13695:   font-size: 6px;
+13696: }
+13697: 
+13698: 
+13699: /* Reset temporary visibility fix and prepare animation */
+13700: .receiving-section:not(.is-visible) .receiving-top-ornament,
+13701: .receiving-section:not(.is-visible) .eyebrow,
+13702: .receiving-section:not(.is-visible) .section-title,
+13703: .receiving-section:not(.is-visible) .receiving-divider,
+13704: .receiving-section:not(.is-visible) .family-elders,
+13705: .receiving-section:not(.is-visible) .receiving-heading,
+13706: .receiving-section:not(.is-visible) .receiving-person,
+13707: .receiving-section:not(.is-visible) .receiving-bottom-ornament {
+13708:   opacity: 0 !important;
+13709:   transform: translateY(22px) !important;
+13710: }
+13711: 
+13712: 
+13713: /* Visible state */
+13714: .receiving-section.is-visible .receiving-top-ornament,
+13715: .receiving-section.is-visible .eyebrow,
+13716: .receiving-section.is-visible .section-title,
+13717: .receiving-section.is-visible .receiving-divider,
+13718: .receiving-section.is-visible .family-elders,
+13719: .receiving-section.is-visible .receiving-heading,
+13720: .receiving-section.is-visible .receiving-person,
+13721: .receiving-section.is-visible .receiving-bottom-ornament {
+13722:   opacity: 1 !important;
+13723:   transform: translateY(0) !important;
+13724: 
+13725:   transition:
+13726:     opacity .8s cubic-bezier(.22, 1, .36, 1),
+13727:     transform .8s cubic-bezier(.22, 1, .36, 1);
+13728: }
+13729: 
+13730: 
+13731: /* Stagger */
+13732: .receiving-section.is-visible .receiving-top-ornament {
+13733:   transition-delay: .05s;
+13734: }
+13735: 
+13736: .receiving-section.is-visible .eyebrow {
+13737:   transition-delay: .12s;
+13738: }
+13739: 
+13740: .receiving-section.is-visible .section-title {
+13741:   transition-delay: .20s;
+13742: }
+13743: 
+13744: .receiving-section.is-visible .receiving-divider {
+13745:   transition-delay: .28s;
+13746: }
+13747: 
+13748: .receiving-section.is-visible .family-elders {
+13749:   transition-delay: .38s;
+13750: }
+13751: 
+13752: .receiving-section.is-visible .receiving-heading {
+13753:   transition-delay: .50s;
+13754: }
+13755: 
+13756: .receiving-section.is-visible .receiving-person:nth-child(1) {
+13757:   transition-delay: .58s;
+13758: }
+13759: 
+13760: .receiving-section.is-visible .receiving-person:nth-child(2) {
+13761:   transition-delay: .64s;
+13762: }
+13763: 
+13764: .receiving-section.is-visible .receiving-person:nth-child(3) {
+13765:   transition-delay: .70s;
+13766: }
+13767: 
+13768: .receiving-section.is-visible .receiving-person:nth-child(4) {
+13769:   transition-delay: .76s;
+13770: }
+13771: 
+13772: .receiving-section.is-visible .receiving-person:nth-child(5) {
+13773:   transition-delay: .82s;
+13774: }
+13775: 
+13776: .receiving-section.is-visible .receiving-person:nth-child(6) {
+13777:   transition-delay: .88s;
+13778: }
+13779: 
+13780: .receiving-section.is-visible .receiving-person:nth-child(7) {
+13781:   transition-delay: .94s;
+13782: }
+13783: 
+13784: .receiving-section.is-visible .receiving-bottom-ornament {
+13785:   transition-delay: 1s;
+13786: }
+13787: 
+13788: 
+13789: /* Family elders subtle premium glow */
+13790: .receiving-section.is-visible .family-elders {
+13791:   animation: eldersSoftGlow 4.5s ease-in-out 1.4s infinite;
+13792: }
+13793: 
+13794: @keyframes eldersSoftGlow {
+13795:   0%,
+13796:   100% {
+13797:     border-color: rgba(159, 126, 72, .20);
+13798:   }
+13799: 
+13800:   50% {
+13801:     border-color: rgba(179, 143, 82, .42);
+13802:   }
+13803: }
+13804: 
+
+---
+13818:   }
+13819: }
+13820: 
+13821: 
+13822: /* =========================================================
+13823:    RECEIVING — EMERALD WEDDING CARD REDESIGN
+13824:    ========================================================= */
+13825: 
+13826: .receiving-section {
+13827:   padding: 62px 20px !important;
+13828:   color: #f8f0dc;
+13829:   background:
+13830:     radial-gradient(circle at 50% 0%, rgba(213,181,112,.14), transparent 32%),
+13831:     linear-gradient(180deg, #1d4032 0%, #142e24 100%) !important;
+13832: }
+13833: 
+13834: .receiving-inner {
+13835:   width: min(100%, 420px);
+13836: }
+13837: 
+13838: .receiving-section::before,
+13839: .receiving-section::after {
+13840:   color: rgba(221,190,126,.07) !important;
+13841: }
+13842: 
+13843: .receiving-monogram {
+13844:   display: flex;
+13845:   width: 62px;
+13846:   height: 62px;
+13847:   margin: 0 auto 18px;
+13848:   align-items: center;
+13849:   justify-content: center;
+13850:   gap: 3px;
+13851:   border: 1px solid rgba(221,190,126,.45);
+13852:   border-radius: 50%;
+13853:   color: #dfc184;
+13854:   font-family: "Cormorant Garamond", serif;
+13855:   font-size: 20px;
+13856:   box-shadow: 0 0 28px rgba(205,167,94,.08);
+13857: }
+13858: 
+13859: .receiving-monogram i {
+13860:   font-size: 11px;
+13861:   font-weight: 400;
+13862: }
+13863: 
+13864: .receiving-kicker {
+13865:   color: #c9a96c;
+13866:   font-size: 10px;
+13867:   font-weight: 600;
+13868:   letter-spacing: .22em;
+13869:   text-transform: uppercase;
+13870: }
+13871: 
+13872: .receiving-title {
+13873:   margin: 8px 0 14px;
+13874:   color: #fff7e6;
+13875:   font-family: "Cormorant Garamond", serif;
+13876:   font-size: clamp(42px, 10vw, 55px);
+13877:   font-style: italic;
+13878:   font-weight: 500;
+13879:   line-height: 1;
+13880: }
+13881: 
+13882: .receiving-gold-rule {
+13883:   display: flex;
+13884:   width: 190px;
+13885:   margin: 0 auto 24px;
+13886:   align-items: center;
+13887:   gap: 11px;
+13888: }
+13889: 
+13890: .receiving-gold-rule span {
+13891:   flex: 1;
+13892:   height: 1px;
+13893:   background: linear-gradient(90deg, transparent, rgba(218,184,116,.65));
+13894: }
+13895: 
+13896: .receiving-gold-rule span:last-child {
+13897:   transform: scaleX(-1);
+13898: }
+13899: 
+13900: .receiving-gold-rule b {
+13901:   color: #d6b474;
+13902:   font-size: 8px;
+13903: }
+13904: 
+13905: 
+13906: /* Elders — one elegant line */
+13907: 
+13908: .receiving-section .family-elders {
+13909:   margin: 0 0 28px;
+13910:   padding: 16px 6px;
+13911:   border-top: 1px solid rgba(220,187,121,.18);
+13912:   border-bottom: 1px solid rgba(220,187,121,.18);
+13913: }
+13914: 
+13915: .receiving-section .family-label {
+13916:   margin-bottom: 11px;
+13917:   color: rgba(224,194,135,.7);
+13918:   font-size: 9px;
+13919: }
+13920: 
+13921: .receiving-section .elder-names {
+13922:   flex-wrap: nowrap !important;
+13923:   gap: 5px !important;
+13924: }
+13925: 
+13926: .receiving-section .elder-names strong {
+13927:   color: #f7edd7;
+13928:   font-size: clamp(14px, 4vw, 18px) !important;
+13929:   font-weight: 500;
+13930: }
+13931: 
+13932: .receiving-section .elder-names i {
+13933:   color: #cba866;
+13934: }
+13935: 
+13936: 
+13937: /* Receiving subheading */
+13938: 
+13939: .receiving-section .receiving-heading {
+13940:   margin-bottom: 13px;
+13941: }
+13942: 
+13943: .receiving-section .receiving-heading small {
+13944:   display: block;
+13945:   margin-bottom: 7px;
+13946:   color: #b9975d;
+13947:   font-size: 8px;
+13948:   font-weight: 600;
+13949:   letter-spacing: .2em;
+13950: }
+13951: 
+13952: .receiving-section .receiving-heading span {
+13953:   color: #f6ecd7;
+13954:   font-size: 26px;
+13955: }
+13956: 
+13957: 
+13958: /* Directory instead of cream cards */
+13959: 
+13960: .receiving-section .receiving-list {
+13961:   overflow: hidden;
+13962:   gap: 0;
+13963:   border-top: 1px solid rgba(221,190,126,.18);
+13964:   border-bottom: 1px solid rgba(221,190,126,.18);
+13965: }
+13966: 
+13967: .receiving-section .receiving-person {
+13968:   min-height: 58px;
+13969:   padding: 8px 5px !important;
+13970:   border: 0 !important;
+13971:   border-bottom: 1px solid rgba(221,190,126,.12) !important;
+13972:   border-radius: 0 !important;
+13973:   background: transparent !important;
+13974:   box-shadow: none !important;
+13975: }
+13976: 
+13977: .receiving-section .receiving-person:last-child {
+13978:   border-bottom: 0 !important;
+13979: }
+13980: 
+13981: .receiver-number {
+13982:   width: 31px;
+13983:   flex: 0 0 31px;
+13984:   color: rgba(210,176,108,.5);
+13985:   font-family: "Cormorant Garamond", serif;
+13986:   font-size: 13px;
+13987:   font-style: italic;
+13988: }
+13989: 
+13990: .receiving-section .receiver-info {
+13991:   flex: 1;
+13992: }
+13993: 
+13994: .receiving-section .receiver-info strong {
+13995:   color: #f8efdc;
+13996:   font-size: 18px;
+13997:   font-weight: 500;
+13998: }
+13999: 
+14000: .receiving-section .receiver-info small {
+14001:   color: rgba(226,205,164,.62);
+14002:   font-size: 10px;
+14003: }
+14004: 
+14005: .receiving-section .receiver-call {
+14006:   width: 38px;
+14007:   height: 38px;
+14008:   flex-basis: 38px;
+14009:   border-color: rgba(216,181,111,.3);
+14010:   color: #d7b775;
+14011:   background: rgba(255,255,255,.025);
+14012: }
+14013: 
+14014: .receiver-call svg {
+14015:   width: 15px;
+14016:   height: 15px;
+14017:   fill: none;
+14018:   stroke: currentColor;
+14019:   stroke-width: 1.7;
+14020:   stroke-linecap: round;
+14021:   stroke-linejoin: round;
+14022: }
+14023: 
+14024: .receiving-section .receiving-person:active {
+14025:   background: rgba(255,255,255,.035) !important;
+14026: }
+14027: 
+14028: .receiving-note {
+14029:   margin: 18px 0 0;
+14030:   color: rgba(240,224,192,.6);
+14031:   font-family: "Cormorant Garamond", serif;
+14032:   font-size: 15px;
+14033:   font-style: italic;
+14034: }
+14035: 
+14036: 
+14037: /* =========================================================
+14038:    PRIVACY — REAL CAMERA PRIVACY ICON
+14039:    ========================================================= */
+14040: 
+14041: .privacy-icon {
+14042:   width: 68px !important;
+14043:   height: 68px !important;
+14044: }
+14045: 
+14046: .privacy-icon::before,
+14047: .privacy-icon::after,
+14048: .privacy-icon > span {
+14049:   display: none !important;
+14050: }
+14051: 
+14052: .privacy-icon svg {
+14053:   width: 35px;
+14054:   height: 35px;
+14055:   overflow: visible;
+14056:   fill: none;
+14057:   stroke: #917349;
+14058:   stroke-width: 1.6;
+14059:   stroke-linecap: round;
+14060:   stroke-linejoin: round;
+14061: }
+14062: 
+14063: .privacy-icon svg .privacy-slash {
+14064:   stroke-width: 2;
+14065: }
+14066: 
+14067: .privacy-request.is-visible .privacy-icon svg {
+14068:   animation: privacyCameraReveal .8s cubic-bezier(.22,1,.36,1) .45s both;
+14069: }
+14070: 
+14071: @keyframes privacyCameraReveal {
+14072:   from {
+14073:     opacity: 0;
+14074:     transform: scale(.78);
+14075:   }
+14076: 
+14077:   to {
+14078:     opacity: 1;
+14079:     transform: scale(1);
+14080:   }
+14081: }
+14082: 
+14083: 
+14084: /* Receiving new elements reveal */
+14085: 
+14086: .receiving-section:not(.is-visible) .receiving-monogram,
+14087: .receiving-section:not(.is-visible) .receiving-kicker,
+14088: .receiving-section:not(.is-visible) .receiving-title,
+14089: .receiving-section:not(.is-visible) .receiving-gold-rule,
+14090: .receiving-section:not(.is-visible) .receiving-note {
+14091:   opacity: 0;
+14092:   transform: translateY(18px);
+14093: }
+14094: 
+14095: .receiving-section.is-visible .receiving-monogram,
+14096: .receiving-section.is-visible .receiving-kicker,
+14097: .receiving-section.is-visible .receiving-title,
+14098: .receiving-section.is-visible .receiving-gold-rule,
+14099: .receiving-section.is-visible .receiving-note {
+14100:   opacity: 1;
+14101:   transform: none;
+14102:   transition:
+14103:     opacity .8s cubic-bezier(.22,1,.36,1),
+14104:     transform .8s cubic-bezier(.22,1,.36,1);
+14105: }
+14106: 
+14107: .receiving-section.is-visible .receiving-monogram {
+14108:   transition-delay: .05s;
+14109: }
+14110: 
+14111: .receiving-section.is-visible .receiving-kicker {
+14112:   transition-delay: .13s;
+14113: }
+14114: 
+14115: .receiving-section.is-visible .receiving-title {
+14116:   transition-delay: .21s;
+14117: }
+14118: 
+14119: .receiving-section.is-visible .receiving-gold-rule {
+14120:   transition-delay: .29s;
+14121: }
+14122: 
+14123: .receiving-section.is-visible .receiving-note {
+14124:   transition-delay: 1s;
+14125: }
+14126: 
+14127: @media (hover: hover) {
+14128:   .receiving-section .receiving-person:hover {
+14129:     transform: none;
+14130:     background: rgba(255,255,255,.035) !important;
+14131:   }
+14132: 
+14133:   .receiving-section .receiving-person:hover .receiver-call {
+14134:     border-color: rgba(216,181,111,.6);
+14135:     background: rgba(216,181,111,.08);
+14136:   }
+14137: }
+14138: 
+14139: 
+14140: /* FIRST LOAD — prevent separate dark screen before envelope paints */
+14141: body.invitation-closed {
+14142:   background: #1f3b31 !important;
+14143: }
+14144: 
+14145: body.invitation-closed .intro {
+14146:   background: #1f3b31 !important;
+14147: }
+
+---
+14150:   background: #1f3b31 !important;
+14151: }
+14152: 
+14153: /* Wedding Footer */
+14154: /* =========================================================
+14155:    WALIMA RSVP — PREMIUM
+14156: ========================================================= */
+14157: 
+14158: .rsvp {
+14159:   position: relative;
+14160:   padding: 100px 20px;
+14161:   overflow: hidden;
+14162:   text-align: center;
+14163:   background:
+14164:     radial-gradient(circle at 50% 15%, rgba(202, 187, 153, .12), transparent 34%),
+14165:     linear-gradient(180deg, #10251d 0%, #183529 50%, #10251d 100%);
+14166: }
+14167: 
+14168: .rsvp-inner {
+14169:   position: relative;
+14170:   width: min(100%, 430px);
+14171:   margin: 0 auto;
+14172: }
+14173: 
+14174: .rsvp-monogram {
+14175:   display: flex;
+14176:   align-items: center;
+14177:   justify-content: center;
+14178:   gap: 8px;
+14179:   margin-bottom: 24px;
+14180:   color: #cabb99;
+14181:   font-family: Georgia, serif;
+14182:   font-size: 17px;
+14183:   letter-spacing: .08em;
+14184: }
+14185: 
+14186: .rsvp-monogram span {
+14187:   font-size: 23px;
+14188: }
+14189: 
+14190: .rsvp-monogram i {
+14191:   opacity: .7;
+14192:   font-size: 13px;
+14193: }
+14194: 
+14195: .rsvp .section-title {
+14196:   max-width: 390px;
+14197:   margin: 12px auto 18px;
+14198:   color: #f5efe3;
+14199:   font-size: clamp(42px, 11vw, 58px);
+14200:   line-height: .98;
+14201: }
+14202: 
+14203: .rsvp .section-copy {
+14204:   max-width: 340px;
+14205:   margin: 0 auto;
+14206:   color: rgba(245, 239, 227, .72);
+14207:   line-height: 1.75;
+14208: }
+14209: 
+14210: .rsvp-divider {
+14211:   display: flex;
+14212:   align-items: center;
+14213:   justify-content: center;
+14214:   gap: 12px;
+14215:   width: min(240px, 70%);
+14216:   margin: 28px auto 32px;
+14217: }
+14218: 
+14219: .rsvp-divider span {
+14220:   width: 70px;
+14221:   height: 1px;
+14222:   background: linear-gradient(
+14223:     90deg,
+14224:     transparent,
+14225:     rgba(202, 187, 153, .6)
+14226:   );
+14227: }
+14228: 
+14229: .rsvp-divider span:last-child {
+14230:   transform: rotate(180deg);
+14231: }
+14232: 
+14233: .rsvp-divider b {
+14234:   color: #cabb99;
+14235:   font-size: 10px;
+14236: }
+14237: 
+14238: .rsvp-form {
+14239:   padding: 0;
+14240: }
+14241: 
+14242: .rsvp-choice {
+14243:   display: grid;
+14244:   grid-template-columns: 1fr 1fr;
+14245:   gap: 12px;
+14246: }
+14247: 
+14248: .rsvp-option {
+14249:   appearance: none;
+14250:   min-height: 145px;
+14251:   padding: 22px 12px;
+14252:   border: 1px solid rgba(202, 187, 153, .25);
+14253:   border-radius: 22px;
+14254:   background: rgba(255, 255, 255, .045);
+14255:   color: #f5efe3;
+14256:   font: inherit;
+14257:   cursor: pointer;
+14258:   transition:
+14259:     transform .3s ease,
+14260:     border-color .3s ease,
+14261:     background .3s ease,
+14262:     box-shadow .3s ease;
+14263: }
+14264: 
+14265: .rsvp-option:active {
+14266:   transform: scale(.97);
+14267: }
+14268: 
+14269: .rsvp-option.selected {
+14270:   border-color: rgba(202, 187, 153, .85);
+14271:   background: rgba(202, 187, 153, .11);
+14272:   box-shadow:
+14273:     0 0 0 1px rgba(202, 187, 153, .08),
+14274:     0 15px 40px rgba(0, 0, 0, .18);
+14275: }
+14276: 
+14277: .rsvp-option-icon {
+14278:   display: grid;
+14279:   place-items: center;
+14280:   width: 38px;
+14281:   height: 38px;
+14282:   margin: 0 auto 15px;
+14283:   border: 1px solid rgba(202, 187, 153, .5);
+14284:   border-radius: 50%;
+14285:   color: #cabb99;
+14286:   font-size: 20px;
+14287: }
+14288: 
+14289: .rsvp-option strong,
+14290: .rsvp-option small {
+14291:   display: block;
+14292: }
+14293: 
+14294: .rsvp-option strong {
+14295:   font-family: Georgia, serif;
+14296:   font-size: 17px;
+14297:   font-weight: 500;
+14298: }
+14299: 
+14300: .rsvp-option small {
+14301:   margin-top: 7px;
+14302:   color: rgba(245, 239, 227, .55);
+14303:   font-size: 11px;
+14304:   letter-spacing: .06em;
+14305: }
+14306: 
+14307: .rsvp-details {
+14308:   margin-top: 20px;
+14309:   padding: 25px 20px;
+14310:   border: 1px solid rgba(202, 187, 153, .18);
+14311:   border-radius: 22px;
+14312:   background: rgba(7, 20, 15, .28);
+14313:   text-align: left;
+14314:   animation: rsvpDetailsIn .45s ease both;
+14315: }
+14316: 
+14317: .rsvp-details[hidden],
+14318: .rsvp-success[hidden] {
+14319:   display: none !important;
+14320: }
+14321: 
+14322: .rsvp-field {
+14323:   display: block;
+14324:   margin-bottom: 18px;
+14325: }
+14326: 
+14327: .rsvp-field > span {
+14328:   display: block;
+14329:   margin: 0 0 8px 3px;
+14330:   color: #cabb99;
+14331:   font-size: 10px;
+14332:   font-weight: 600;
+14333:   letter-spacing: .14em;
+14334:   text-transform: uppercase;
+14335: }
+14336: 
+14337: .rsvp-field input,
+14338: .rsvp-field select {
+14339:   box-sizing: border-box;
+14340:   width: 100%;
+14341:   min-height: 52px;
+14342:   padding: 0 15px;
+14343:   border: 1px solid rgba(202, 187, 153, .25);
+14344:   border-radius: 13px;
+14345:   outline: none;
+14346:   background: rgba(255, 255, 255, .055);
+14347:   color: #f5efe3;
+14348:   font: inherit;
+14349:   font-size: 14px;
+14350: }
+14351: 
+14352: .rsvp-field input::placeholder {
+14353:   color: rgba(245, 239, 227, .38);
+14354: }
+14355: 
+14356: #rsvp-custom-guests {
+14357:   margin-top: 10px;
+14358:   animation: rsvpCustomGuestsIn .3s ease both;
+14359: }
+14360: 
+14361: #rsvp-custom-guests[hidden] {
+14362:   display: none !important;
+14363: }
+14364: 
+14365: @keyframes rsvpCustomGuestsIn {
+14366:   from {
+14367:     opacity: 0;
+14368:     transform: translateY(-5px);
+14369:   }
+14370: 
+14371:   to {
+14372:     opacity: 1;
+14373:     transform: translateY(0);
+14374:   }
+14375: }
+14376: 
+14377: .rsvp-field input:focus,
+14378: .rsvp-field select:focus {
+14379:   border-color: #cabb99;
+14380:   box-shadow: 0 0 0 3px rgba(202, 187, 153, .08);
+14381: }
+14382: 
+14383: .rsvp-field select option {
+14384:   color: #152a21;
+14385:   background: #f5efe3;
+14386: }
+14387: 
+14388: .rsvp-submit {
+14389:   width: 100%;
+14390:   min-height: 54px;
+14391:   margin-top: 4px;
+14392:   border: 1px solid #cabb99;
+14393:   border-radius: 999px;
+14394:   background: #cabb99;
+14395:   color: #152a21;
+14396:   font: inherit;
+14397:   font-size: 12px;
+14398:   font-weight: 700;
+14399:   letter-spacing: .1em;
+14400:   text-transform: uppercase;
+14401:   cursor: pointer;
+14402: }
+14403: 
+14404: .rsvp-submit span {
+14405:   margin-left: 8px;
+14406: }
+14407: 
+14408: .rsvp-success {
+14409:   margin-top: 20px;
+14410:   padding: 34px 24px;
+14411:   border: 1px solid rgba(202, 187, 153, .32);
+14412:   border-radius: 24px;
+14413:   background: rgba(202, 187, 153, .08);
+14414:   color: #f5efe3;
+14415:   font-family: Georgia, serif;
+14416:   font-size: 21px;
+14417:   line-height: 1.55;
+14418:   animation: rsvpDetailsIn .55s ease both;
+14419: }
+14420: 
+14421: @keyframes rsvpDetailsIn {
+14422:   from {
+14423:     opacity: 0;
+14424:     transform: translateY(12px);
+14425:   }
+14426: 
+14427:   to {
+14428:     opacity: 1;
+14429:     transform: translateY(0);
+14430:   }
+14431: }
+14432: 
+14433: @media (max-width: 480px) {
+14434:   .rsvp {
+14435:     padding: 82px 18px;
+14436:   }
+14437: 
+14438:   .rsvp-choice {
+14439:     gap: 10px;
+14440:   }
+14441: 
+14442:   .rsvp-option {
+14443:     min-height: 135px;
+14444:     padding: 20px 9px;
+14445:   }
+14446: 
+14447:   .rsvp-option strong {
+14448:     font-size: 16px;
+14449:   }
+14450: }
+14451: 
+14452: 
+14453: /* RSVP confirmation */
+14454: 
+14455: .rsvp-success-mark,
+14456: .rsvp-success strong,
+14457: .rsvp-success span,
+14458: .rsvp-success small {
+14459:   display: block;
+14460: }
+14461: 
+14462: .rsvp-success-mark {
+14463:   margin-bottom: 15px;
+14464:   color: #cabb99;
+14465:   font-size: 22px;
+14466: }
+14467: 
+14468: .rsvp-success strong {
+14469:   margin-bottom: 12px;
+14470:   color: #f5efe3;
+14471:   font-size: 25px;
+14472:   font-weight: 500;
+14473: }
+14474: 
+14475: .rsvp-success > span:not(.rsvp-success-mark) {
+14476:   color: rgba(245, 239, 227, .72);
+14477:   font-family: "DM Sans", sans-serif;
+14478:   font-size: 13px;
+14479:   line-height: 1.75;
+14480: }
+14481: 
+14482: .rsvp-success small {
+14483:   margin-top: 18px;
+14484:   color: #cabb99;
+14485:   font-family: "DM Sans", sans-serif;
+14486:   font-size: 10px;
+14487:   letter-spacing: .13em;
+14488:   text-transform: uppercase;
+14489: }
+14490: 
+14491: .rsvp-guests-field[hidden] {
+14492:   display: none !important;
+14493: }
+14494: 
+14495: 
+14496: /* =========================================================
+14497:    MOBILE TYPOGRAPHY — FINAL BALANCE
+14498:    ========================================================= */
+14499: @media (max-width: 640px) {
+14500: 
+14501:   /* Story */
+14502:   .story .section-title {
+14503:     font-size: 42px !important;
+14504:     line-height: 1.02 !important;
+14505:   }
+14506: 
+14507:   .story .section-copy {
+14508:     max-width: 315px !important;
+14509:     margin-left: auto !important;
+14510:     margin-right: auto !important;
+14511:     font-size: 14px !important;
+14512:     line-height: 1.6 !important;
+14513:     text-align: center;
+14514:   }
+14515: 
+14516:   /* Scratch */
+14517:   .scratch-section > .section-title {
+14518:     font-size: 40px !important;
+14519:     line-height: 1.02 !important;
+14520:   }
+14521: 
+
+---
+14526:     font-size: 14px !important;
+14527:     line-height: 1.6 !important;
+14528:     text-align: center;
+14529:   }
+14530: 
+14531:   /* RSVP */
+14532:   .rsvp .section-title {
+14533:     max-width: 340px;
+14534:     font-size: 40px !important;
+14535:     line-height: 1.02 !important;
+14536:   }
+14537: 
+14538:   .rsvp .section-copy {
+14539:     max-width: 310px;
+14540:     font-size: 14px;
+14541:     line-height: 1.6;
+14542:     text-align: center;
+14543:   }
+14544: 
+14545:   /* Privacy */
+14546:   .privacy-request .section-title {
+14547:     font-size: 40px !important;
+14548:     line-height: 1.02 !important;
+14549:   }
+14550: 
+14551:   .privacy-request .section-copy {
+14552:     max-width: 315px;
+14553:     margin-left: auto;
+14554:     margin-right: auto;
+14555:     font-size: 14px !important;
+14556:     line-height: 1.6 !important;
+14557:     text-align: center;
+14558:   }
+14559: 
+14560:   .privacy-request .section-copy strong {
+14561:     font-size: 17px;
+14562:     line-height: 1.45;
+14563:   }
+14564: 
+14565:   /* Family / Receiving */
+14566:   .receiving-title {
+14567:     font-size: 40px !important;
+14568:     line-height: 1.02;
+14569:   }
+14570: 
+14571:   .receiving-section .receiving-heading span {
+14572:     font-size: 23px;
+14573:     line-height: 1.15;
+14574:   }
+14575: 
+14576:   /* Closing */
+14577:   .closing-title span {
+14578:     font-size: 38px !important;
+14579:     line-height: 1.02;
+14580:   }
+14581: 
+14582:   .closing-title strong {
+14583:     font-size: 27px !important;
+14584:     line-height: 1.08;
+14585:   }
+
+---
+14601:    Keep premium motion, reduce expensive repaints
+14602:    ========================================================= */
+14603: @media (max-width: 640px) {
+14604: 
+14605:   /* Box-shadow animation causes continuous repaints */
+14606:   .privacy-request.is-visible .privacy-icon {
+14607:     animation: none !important;
+14608:   }
+14609: 
+14610:   /* Large glowing layer is expensive on mobile */
+14611:   .final-closing.is-visible .closing-glow {
+14612:     animation: none !important;
+14613:     opacity: .72;
+14614:     transform: translateX(-50%) scale(1);
+14615:   }
+14616: 
+14617:   /* Animated border repaint is unnecessary */
+14618:   .receiving-section.is-visible .family-elders {
+14619:     animation: none !important;
+14620:   }
+14621: 
+14622:   /* Keep the lightweight premium effects */
+14623:   .final-closing.is-visible .closing-couple {
+14624:     animation-duration: 6s;
+14625:   }
+14626: 
+14627:   .final-closing.is-visible .closing-monogram::after {
+14628:     animation-duration: 16s;
+14629:   }
+14630: 
+14631:   .final-closing.is-visible .closing-monogram {
+14632:     animation-duration: 6s;
+
+---
+15106: }
+15107: 
+15108: 
+15109: /* =========================================================
+15110:    AFTER EVENTS — COMPACT ENDING
+15111:    RSVP / Privacy / Receiving / Closing
+15112: ========================================================= */
+15113: 
+15114: /* Main sections */
+15115: .rsvp,
+15116: .privacy-request,
+15117: .receiving-section,
+15118: .final-closing {
+15119:   min-height: auto !important;
+15120: }
+15121: 
+15122: /* Inner containers */
+15123: .rsvp-inner,
+15124: .privacy-inner,
+15125: .receiving-inner,
+15126: .closing-inner {
+15127:   padding-top: 48px !important;
+15128:   padding-bottom: 48px !important;
+15129: }
+15130: 
+15131: /* RSVP */
+15132: .rsvp-monogram {
+15133:   margin-bottom: 14px !important;
+15134: }
+15135: 
+15136: .rsvp .eyebrow {
+15137:   margin-bottom: 7px !important;
+15138: }
+15139: 
+15140: .rsvp .section-title {
+15141:   margin-top: 0 !important;
+15142:   margin-bottom: 10px !important;
+15143: }
+15144: 
+15145: .rsvp .section-copy {
+15146:   margin-top: 0 !important;
+15147:   margin-bottom: 15px !important;
+15148: }
+15149: 
+15150: .rsvp-divider {
+15151:   margin: 14px auto 18px !important;
+15152: }
+15153: 
+15154: .rsvp-choice {
+15155:   margin-top: 0 !important;
+15156:   gap: 10px !important;
+15157: }
+15158: 
+15159: /* Privacy */
+15160: .privacy-ornament {
+15161:   margin-bottom: 8px !important;
+15162: }
+15163: 
+15164: .privacy-icon {
+15165:   margin-bottom: 12px !important;
+15166: }
+15167: 
+15168: .privacy-request .eyebrow {
+15169:   margin-bottom: 6px !important;
+15170: }
+15171: 
+15172: .privacy-request .section-title {
+15173:   margin-top: 0 !important;
+15174:   margin-bottom: 10px !important;
+15175: }
+15176: 
+15177: .privacy-divider {
+15178:   margin: 12px auto !important;
+15179: }
+15180: 
+15181: .privacy-request .section-copy {
+15182:   margin-top: 0 !important;
+15183:   margin-bottom: 8px !important;
+15184: }
+15185: 
+15186: .privacy-note {
+15187:   margin-top: 6px !important;
+15188: }
+15189: 
+15190: .privacy-ornament-bottom {
+15191:   margin-top: 15px !important;
+15192:   margin-bottom: 0 !important;
+15193: }
+15194: 
+15195: /* Receiving */
+15196: .receiving-monogram {
+15197:   margin-bottom: 12px !important;
+15198: }
+15199: 
+15200: .receiving-kicker {
+15201:   margin-bottom: 5px !important;
+15202: }
+15203: 
+15204: .receiving-title {
+15205:   margin-top: 0 !important;
+15206:   margin-bottom: 10px !important;
+15207: }
+15208: 
+15209: .receiving-gold-rule {
+15210:   margin: 12px auto 16px !important;
+15211: }
+15212: 
+15213: .family-elders {
+15214:   margin-top: 0 !important;
+15215:   margin-bottom: 16px !important;
+15216: }
+15217: 
+15218: .receiving-heading {
+15219:   margin-top: 14px !important;
+15220:   margin-bottom: 12px !important;
+15221: }
+15222: 
+15223: .receiving-list {
+15224:   margin-top: 0 !important;
+15225:   margin-bottom: 12px !important;
+15226: }
+15227: 
+15228: .receiving-note {
+15229:   margin-top: 10px !important;
+15230:   margin-bottom: 0 !important;
+15231: }
+15232: 
+15233: /* Final closing */
+15234: .closing-flourish {
+15235:   margin-bottom: 10px !important;
+15236: }
+15237: 
+15238: .final-closing .eyebrow {
+15239:   margin-bottom: 7px !important;
+15240: }
+15241: 
+15242: .closing-title {
+
+---
+15275: 
+15276: 
+15277: /* MOBILE — tighter ending */
+15278: @media (max-width: 640px) {
+15279: 
+15280:   .rsvp-inner,
+15281:   .privacy-inner,
+15282:   .receiving-inner,
+15283:   .closing-inner {
+15284:     padding-top: 34px !important;
+15285:     padding-bottom: 34px !important;
+15286:   }
+15287: 
+15288:   .rsvp-divider,
+15289:   .privacy-divider,
+15290:   .receiving-gold-rule,
+15291:   .closing-divider {
+15292:     margin-top: 10px !important;
+15293:     margin-bottom: 12px !important;
+15294:   }
+15295: 
+15296:   .rsvp-choice {
+15297:     gap: 8px !important;
+15298:   }
+15299: 
+15300:   .family-elders {
+15301:     margin-bottom: 12px !important;
+15302:   }
+15303: 
+15304:   .receiving-heading {
+15305:     margin-top: 10px !important;
+15306:     margin-bottom: 10px !important;
+15307:   }
+15308: }
+15309: 
+15310: 
+15311: /* =========================================================
+15312:    RSVP — COMPACT VERSION
+15313: ========================================================= */
+15314: 
+15315: .rsvp {
+15316:   min-height: auto !important;
+15317: }
+15318: 
+15319: .rsvp .rsvp-inner {
+15320:   padding-top: 32px !important;
+15321:   padding-bottom: 32px !important;
+15322: }
+15323: 
+15324: /* M & U */
+15325: .rsvp .rsvp-monogram {
+15326:   margin-bottom: 8px !important;
+15327: }
+15328: 
+15329: /* Kindly Respond */
+15330: .rsvp .eyebrow {
+15331:   margin-top: 0 !important;
+15332:   margin-bottom: 5px !important;
+15333: }
+15334: 
+15335: /* Will You Celebrate With Us? */
+15336: .rsvp .section-title {
+15337:   margin-top: 0 !important;
+15338:   margin-bottom: 7px !important;
+15339: }
+15340: 
+15341: /* Description */
+15342: .rsvp .section-copy {
+15343:   margin-top: 0 !important;
+15344:   margin-bottom: 10px !important;
+15345: }
+15346: 
+15347: /* Gold divider */
+15348: .rsvp .rsvp-divider {
+15349:   margin-top: 10px !important;
+15350:   margin-bottom: 14px !important;
+15351: }
+15352: 
+15353: /* Yes / No area */
+15354: .rsvp .rsvp-choice {
+15355:   margin-top: 0 !important;
+15356:   margin-bottom: 0 !important;
+15357:   gap: 8px !important;
+15358: }
+15359: 
+15360: /* Yes / No cards */
+15361: .rsvp .rsvp-option {
+15362:   padding-top: 13px !important;
+15363:   padding-bottom: 13px !important;
+15364: }
+15365: 
+15366: /* Hidden form after selecting Yes */
+15367: .rsvp .rsvp-details {
+15368:   margin-top: 14px !important;
+15369: }
+15370: 
+15371: .rsvp .rsvp-field {
+15372:   margin-bottom: 10px !important;
+15373: }
+15374: 
+15375: .rsvp .rsvp-submit {
+15376:   margin-top: 10px !important;
+15377: }
+15378: 
+15379: 
+15380: /* MOBILE */
+15381: @media (max-width: 640px) {
+15382: 
+15383:   .rsvp .rsvp-inner {
+15384:     padding-top: 26px !important;
+15385:     padding-bottom: 26px !important;
+15386:   }
+15387: 
+15388:   .rsvp .rsvp-monogram {
+15389:     margin-bottom: 6px !important;
+15390:   }
+15391: 
+15392:   .rsvp .section-copy {
+15393:     margin-bottom: 8px !important;
+15394:   }
+15395: 
+15396:   .rsvp .rsvp-divider {
+15397:     margin: 8px auto 11px !important;
+15398:   }
+15399: 
+15400:   .rsvp .rsvp-choice {
+15401:     gap: 7px !important;
+15402:   }
+15403: 
+15404:   .rsvp .rsvp-option {
+15405:     padding-top: 11px !important;
+15406:     padding-bottom: 11px !important;
+15407:   }
+15408: }
+15409: 
+15410: 
+15411: /* =========================================================
+15412:    EVENTS — FINAL TIME SIZE LOCK
+15413: ========================================================= */
+15414: 
+15415: .event-nikkah .nikkah-time,
+15416: .event-mehndi .mehndi-time,
+15417: .event-baraat .baraat-time,
+15418: .event-walima .walima-time {
+
+---
+15578:   }
+15579: }
+15580: 
+15581: 
+15582: /* =========================================================
+15583:    RSVP — PREMIUM COMPACT MOBILE FINAL
+15584: ========================================================= */
+15585: 
+15586: @media (max-width: 640px) {
+15587: 
+15588:   /* Remove full-screen / excessive vertical space */
+15589:   .rsvp {
+15590:     min-height: 0 !important;
+15591:     height: auto !important;
+15592:     padding: 0 !important;
+15593:   }
+15594: 
+15595:   .rsvp .rsvp-inner {
+15596:     min-height: 0 !important;
+15597:     height: auto !important;
+15598: 
+15599:     padding-top: 34px !important;
+15600:     padding-bottom: 36px !important;
+15601:   }
+15602: 
+15603: 
+15604:   /* M & U */
+15605:   .rsvp .rsvp-monogram {
+15606:     margin: 0 0 12px !important;
+15607:     font-size: 32px !important;
+15608:     line-height: 1 !important;
+15609:   }
+15610: 
+15611: 
+15612:   /* KINDLY RESPOND */
+15613:   .rsvp .eyebrow {
+15614:     margin: 0 0 10px !important;
+15615: 
+15616:     font-size: 10px !important;
+15617:     line-height: 1.2 !important;
+15618:     letter-spacing: .24em !important;
+15619:   }
+15620: 
+15621: 
+15622:   /* Main heading */
+15623:   .rsvp .section-title {
+15624:     max-width: 330px !important;
+15625:     margin: 0 auto 12px !important;
+15626: 
+15627:     font-size: 39px !important;
+15628:     line-height: .98 !important;
+15629:     letter-spacing: -.025em !important;
+15630:   }
+15631: 
+15632: 
+15633:   /* Supporting text */
+15634:   .rsvp .section-copy {
+15635:     max-width: 330px !important;
+15636:     margin: 0 auto 15px !important;
+15637: 
+15638:     font-size: 13px !important;
+15639:     line-height: 1.55 !important;
+15640:   }
+15641: 
+15642: 
+15643:   /* Gold divider */
+15644:   .rsvp .rsvp-divider {
+15645:     margin: 10px auto 18px !important;
+15646:   }
+15647: 
+15648: 
+15649:   /* YES / NO container */
+15650:   .rsvp .rsvp-choice {
+15651:     width: calc(100% - 32px) !important;
+15652:     max-width: 390px !important;
+15653: 
+15654:     margin: 0 auto !important;
+15655:     gap: 10px !important;
+15656:   }
+15657: 
+15658: 
+15659:   /* Cards */
+15660:   .rsvp .rsvp-option {
+15661:     min-height: 0 !important;
+15662:     height: auto !important;
+15663: 
+15664:     padding: 18px 8px 16px !important;
+15665: 
+15666:     border-radius: 22px !important;
+15667:   }
+15668: 
+15669: 
+15670:   /* Round check / X icon */
+15671:   .rsvp .rsvp-option-icon {
+15672:     width: 43px !important;
+15673:     height: 43px !important;
+15674: 
+15675:     margin: 0 auto 12px !important;
+15676: 
+15677:     font-size: 20px !important;
+15678:   }
+15679: 
+15680: 
+15681:   /* Yes / Unable title */
+15682:   .rsvp .rsvp-option strong {
+15683:     display: block !important;
+15684: 
+15685:     font-size: 17px !important;
+15686:     line-height: 1.15 !important;
+15687: 
+15688:     white-space: nowrap !important;
+15689:   }
+15690: 
+15691: 
+15692:   /* I'll be there / With our prayers */
+15693:   .rsvp .rsvp-option small,
+15694:   .rsvp .rsvp-option span:not(.rsvp-option-icon) {
+15695:     font-size: 10px !important;
+15696:     line-height: 1.3 !important;
+15697:   }
+15698: 
+15699: 
+15700:   /* Form shown after YES */
+15701:   .rsvp .rsvp-details {
+15702:     margin-top: 18px !important;
+15703:   }
+15704: 
+15705: }
+15706: 
+15707: 
+15708: /* RSVP — SMALL ELEGANT CHOICE CARDS */
+15709: @media (max-width: 640px) {
+15710: 
+15711:   .rsvp .rsvp-choice {
+15712:     width: calc(100% - 48px) !important;
+15713:     max-width: 350px !important;
+15714:     gap: 8px !important;
+15715:   }
+15716: 
+15717:   .rsvp .rsvp-option {
+15718:     min-height: 0 !important;
+15719:     height: auto !important;
+15720: 
+15721:     padding: 12px 6px !important;
+15722:     border-radius: 16px !important;
+15723:   }
+15724: 
+15725:   .rsvp .rsvp-option-icon {
+15726:     width: 32px !important;
+15727:     height: 32px !important;
+15728:     margin: 0 auto 7px !important;
+15729: 
+15730:     font-size: 15px !important;
+15731:   }
+15732: 
+15733:   .rsvp .rsvp-option strong {
+15734:     font-size: 14px !important;
+15735:     line-height: 1.15 !important;
+15736:   }
+15737: 
+15738:   /* Empty old subtitles shouldn't take space */
+15739:   .rsvp .rsvp-option small:empty,
+15740:   .rsvp .rsvp-option span:empty {
+15741:     display: none !important;
+15742:   }
+15743: }
+15744: 
+15745: 
+15746: /* RSVP — SUBTLE M & U */
+15747: .rsvp .rsvp-monogram {
+15748:   margin: 0 auto 8px !important;
+15749:   font-size: 25px !important;
+15750:   line-height: 1 !important;
+15751:   opacity: .9 !important;
+15752: }
+15753: 
+15754: .rsvp .rsvp-monogram i {
+15755:   font-size: .6em !important;
+15756:   margin: 0 4px !important;
+15757: }
+15758: 
+15759: @media (max-width: 640px) {
+15760:   .rsvp .rsvp-monogram {
+15761:     font-size: 24px !important;
+15762:     margin-bottom: 8px !important;
+15763:   }
+15764: }
+15765: 
+15766: 
+15767: /* =========================================================
+15768:    RSVP — ELEGANT LINE ICONS
+15769: ========================================================= */
+15770: 
+15771: .rsvp .rsvp-heading-icon {
+15772:   width: 27px !important;
+15773:   height: 27px !important;
+15774:   margin: 0 auto 7px !important;
+15775: 
+15776:   display: flex !important;
+15777:   align-items: center !important;
+15778:   justify-content: center !important;
+15779: 
+15780:   color: #b8944f !important;
+15781: }
+15782: 
+15783: .rsvp .rsvp-heading-icon svg {
+15784:   width: 100% !important;
+15785:   height: 100% !important;
+15786:   fill: none !important;
+15787:   stroke: currentColor !important;
+15788:   stroke-width: 1.35 !important;
+15789:   stroke-linecap: round !important;
+15790:   stroke-linejoin: round !important;
+15791: }
+15792: 
+15793: 
+15794: /* Yes / No icon circles */
+15795: .rsvp .rsvp-option-icon {
+15796:   display: flex !important;
+15797:   align-items: center !important;
+15798:   justify-content: center !important;
+15799: 
+15800:   background: transparent !important;
+15801:   border: 0 !important;
+15802: }
+15803: 
+15804: .rsvp .rsvp-option-icon svg {
+15805:   width: 30px !important;
+15806:   height: 30px !important;
+15807: 
+15808:   fill: none !important;
+15809:   stroke: currentColor !important;
+15810:   stroke-width: 1.5 !important;
+15811:   stroke-linecap: round !important;
+15812:   stroke-linejoin: round !important;
+15813: }
+15814: 
+15815: 
+15816: @media (max-width: 640px) {
+15817: 
+15818:   .rsvp .rsvp-heading-icon {
+15819:     width: 23px !important;
+15820:     height: 23px !important;
+15821:     margin-bottom: 6px !important;
+15822:   }
+15823: 
+15824:   .rsvp .rsvp-option-icon svg {
+15825:     width: 27px !important;
+15826:     height: 27px !important;
+15827:   }
+15828: }
+15829: 
+15830: 
+15831: /* =========================================================
+15832:    EVENT DATES — FINAL CONSISTENCY
+15833: ========================================================= */
+15834: 
+15835: .event-nikkah .nikkah-date,
+15836: .event-mehndi .celebration-date,
+15837: .event-baraat .celebration-date,
+15838: .event-walima .celebration-date {
+
+---
+15847:   letter-spacing: .02em !important;
+15848: }
+15849: 
+15850: 
+15851: /* =========================================================
+15852:    PRIVACY — COMPACT PREMIUM FINAL
+15853: ========================================================= */
+15854: 
+15855: .privacy-request {
+15856:   min-height: 0 !important;
+15857:   height: auto !important;
+15858:   padding: 0 !important;
+15859: }
+15860: 
+15861: .privacy-request .privacy-inner {
+15862:   min-height: 0 !important;
+15863:   height: auto !important;
+15864: 
+15865:   padding-top: 30px !important;
+15866:   padding-bottom: 30px !important;
+15867: }
+15868: 
+15869: 
+15870: /* Camera privacy icon */
+15871: .privacy-request .privacy-icon {
+15872:   width: 42px !important;
+15873:   height: 42px !important;
+15874: 
+15875:   margin: 0 auto 10px !important;
+15876: 
+15877:   display: flex !important;
+15878:   align-items: center !important;
+15879:   justify-content: center !important;
+15880: }
+15881: 
+15882: .privacy-request .privacy-icon svg {
+15883:   width: 36px !important;
+15884:   height: 36px !important;
+15885: 
+15886:   fill: none !important;
+15887:   stroke: currentColor !important;
+15888:   stroke-width: 1.5 !important;
+15889:   stroke-linecap: round !important;
+15890:   stroke-linejoin: round !important;
+15891: }
+15892: 
+15893: 
+15894: /* With Love & Respect */
+15895: .privacy-request .eyebrow {
+15896:   margin: 0 0 5px !important;
+15897: }
+15898: 
+15899: 
+15900: /* A Gentle Request */
+15901: .privacy-request .section-title {
+15902:   margin: 0 auto 8px !important;
+15903: 
+15904:   font-size: 38px !important;
+15905:   line-height: 1 !important;
+15906: }
+15907: 
+15908: 
+15909: /* Small gold divider */
+15910: .privacy-request .privacy-divider {
+15911:   margin: 9px auto 12px !important;
+15912: }
+15913: 
+15914: 
+15915: /* Exactly three intentional lines */
+15916: .privacy-request .privacy-message {
+15917:   width: 100% !important;
+15918:   max-width: none !important;
+15919: 
+15920:   margin: 0 auto !important;
+15921:   padding: 0 10px !important;
+15922: 
+15923:   text-align: center !important;
+15924: 
+15925:   font-size: 12px !important;
+15926:   line-height: 1.75 !important;
+15927: }
+15928: 
+15929: .privacy-request .privacy-message > span {
+15930:   display: block !important;
+15931:   white-space: nowrap !important;
+15932: }
+15933: 
+15934: 
+15935: /* MOBILE */
+15936: @media (max-width: 640px) {
+15937: 
+15938:   .event-nikkah .nikkah-date,
+15939:   .event-mehndi .celebration-date,
+15940:   .event-baraat .celebration-date,
+15941:   .event-walima .celebration-date {
+15942:     font-size: 16px !important;
+15943:     font-weight: 600 !important;
+15944:     text-transform: none !important;
+15945:   }
+15946: 
+15947: 
+15948:   .privacy-request .privacy-inner {
+15949:     padding-top: 24px !important;
+15950:     padding-bottom: 25px !important;
+15951:   }
+15952: 
+15953: 
+15954:   .privacy-request .privacy-icon {
+15955:     width: 36px !important;
+15956:     height: 36px !important;
+15957: 
+15958:     margin-bottom: 7px !important;
+15959:   }
+15960: 
+15961:   .privacy-request .privacy-icon svg {
+15962:     width: 31px !important;
+15963:     height: 31px !important;
+15964:   }
+15965: 
+15966: 
+15967:   .privacy-request .eyebrow {
+15968:     margin-bottom: 4px !important;
+15969:   }
+15970: 
+15971: 
+15972:   .privacy-request .section-title {
+15973:     font-size: 34px !important;
+15974:     margin-bottom: 6px !important;
+15975:   }
+15976: 
+15977: 
+15978:   .privacy-request .privacy-divider {
+15979:     margin: 7px auto 10px !important;
+15980:   }
+15981: 
+15982: 
+15983:   .privacy-request .privacy-message {
+15984:     padding: 0 4px !important;
+15985: 
+15986:     font-size: 10.5px !important;
+15987:     line-height: 1.8 !important;
+15988:     letter-spacing: 0 !important;
+15989:   }
+15990: }
+15991: 
+15992: 
+15993: /* =========================================================
+15994:    FAMILY & RECEIVING — COMPACT FINAL
+15995: ========================================================= */
+15996: 
+15997: .receiving-section {
+15998:   min-height: 0 !important;
+15999:   height: auto !important;
+16000:   padding: 0 !important;
+16001: }
+16002: 
+16003: .receiving-section .receiving-inner {
+16004:   min-height: 0 !important;
+16005:   height: auto !important;
+16006:   padding-top: 28px !important;
+16007:   padding-bottom: 28px !important;
+16008: }
+16009: 
+16010: .receiving-monogram {
+16011:   margin: 0 auto 7px !important;
+16012: }
+16013: 
+16014: .receiving-kicker {
+16015:   margin: 0 0 3px !important;
+16016: }
+16017: 
+16018: .receiving-title {
+16019:   margin: 0 0 7px !important;
+16020: }
+16021: 
+16022: .receiving-gold-rule {
+16023:   margin: 8px auto 11px !important;
+16024: }
+16025: 
+16026: .family-elders {
+16027:   margin: 0 0 11px !important;
+16028: }
+16029: 
+16030: .family-label {
+16031:   margin-bottom: 5px !important;
+16032: }
+16033: 
+16034: .elder-names {
+16035:   margin-top: 0 !important;
+16036: }
+16037: 
+16038: .receiving-heading {
+16039:   margin: 9px 0 8px !important;
+16040: }
+16041: 
+16042: .receiving-list {
+16043:   margin: 0 0 7px !important;
+16044: }
+16045: 
+16046: .receiving-note {
+16047:   margin: 6px 0 0 !important;
+16048: }
+16049: 
+16050: 
+16051: /* MOBILE */
+16052: @media (max-width: 640px) {
+16053: 
+16054:   .receiving-section .receiving-inner {
+16055:     padding-top: 22px !important;
+16056:     padding-bottom: 23px !important;
+16057:   }
+16058: 
+16059:   .receiving-monogram {
+16060:     margin-bottom: 6px !important;
+16061:   }
+16062: 
+16063:   .receiving-title {
+16064:     margin-bottom: 6px !important;
+16065:   }
+16066: 
+16067:   .receiving-gold-rule {
+16068:     margin: 7px auto 9px !important;
+16069:   }
+16070: 
+16071:   .family-elders {
+16072:     margin-bottom: 9px !important;
+16073:   }
+16074: 
+16075:   .receiving-heading {
+16076:     margin: 7px 0 !important;
+16077:   }
+16078: 
+16079:   .receiving-list {
+16080:     margin-bottom: 6px !important;
+16081:   }
+16082: 
+16083:   .receiving-note {
+16084:     margin-top: 5px !important;
+16085:   }
+16086: }
+16087: 
+16088: 
+16089: /* =========================================================
+16090:    FAMILY & RECEIVING — MOBILE TYPOGRAPHY + CENTER FINAL
+16091: ========================================================= */
+16092: 
+16093: .receiving-section,
+16094: .receiving-section .receiving-inner,
+16095: .receiving-section .family-elders,
+16096: .receiving-section .elder-names,
+16097: .receiving-section .receiving-heading,
+16098: .receiving-section .receiving-list,
+16099: .receiving-section .receiving-person,
+16100: .receiving-section .receiver-info {
+16101:   text-align: center !important;
+16102: }
+16103: 
+16104: .receiving-section .receiving-inner {
+16105:   display: flex !important;
+16106:   flex-direction: column !important;
+16107:   align-items: center !important;
+16108:   padding: 22px 16px !important;
+16109: }
+16110: 
+16111: .receiving-section .receiving-monogram {
+16112:   font-size: 22px !important;
+16113:   line-height: 1 !important;
+16114: }
+16115: 
+16116: .receiving-section .receiving-kicker {
+16117:   font-size: 10px !important;
+16118:   letter-spacing: .15em !important;
+16119: }
+16120: 
+16121: .receiving-section .receiving-title {
+16122:   font-size: 32px !important;
+16123:   line-height: 1 !important;
+16124: }
+16125: 
+16126: .receiving-section .family-elders {
+16127:   width: 100% !important;
+16128:   text-align: center !important;
+16129: }
+16130: 
+16131: .receiving-section .family-label {
+16132:   display: block !important;
+16133:   font-size: 10px !important;
+16134:   letter-spacing: .12em !important;
+16135:   text-align: center !important;
+16136: }
+16137: 
+16138: .receiving-section .elder-names {
+16139:   width: 100% !important;
+16140:   display: flex !important;
+16141:   justify-content: center !important;
+16142:   align-items: center !important;
+16143:   flex-wrap: wrap !important;
+16144:   gap: 3px 7px !important;
+16145:   text-align: center !important;
+16146: }
+16147: 
+16148: .receiving-section .elder-names strong {
+16149:   font-size: 13px !important;
+16150:   line-height: 1.3 !important;
+16151:   font-weight: 600 !important;
+16152: }
+16153: 
+16154: .receiving-section .elder-names i {
+16155:   font-size: 8px !important;
+16156: }
+16157: 
+16158: .receiving-section .receiving-heading {
+16159:   width: 100% !important;
+16160:   text-align: center !important;
+16161: }
+16162: 
+16163: .receiving-section .receiving-heading small {
+16164:   display: block !important;
+16165:   font-size: 9px !important;
+16166:   letter-spacing: .14em !important;
+16167: }
+16168: 
+16169: .receiving-section .receiving-heading span {
+16170:   display: block !important;
+16171:   font-size: 20px !important;
+16172:   line-height: 1.1 !important;
+16173:   text-align: center !important;
+16174: }
+16175: 
+16176: .receiving-section .receiving-list,
+16177: .receiving-section .receiving-person,
+16178: .receiving-section .receiver-info {
+16179:   width: 100% !important;
+16180:   justify-content: center !important;
+16181:   align-items: center !important;
+16182: }
+16183: 
+16184: .receiving-section .receiver-info strong {
+16185:   display: block !important;
+16186:   font-size: 14px !important;
+16187:   text-align: center !important;
+16188: }
+16189: 
+16190: .receiving-section .receiving-note {
+16191:   width: 100% !important;
+16192:   font-size: 11px !important;
+16193:   line-height: 1.4 !important;
+16194:   text-align: center !important;
+16195: }
+16196: 
+16197: 
+16198: /* MOBILE */
+16199: @media (max-width: 640px) {
+16200: 
+16201:   .receiving-section .receiving-inner {
+16202:     padding: 20px 14px !important;
+16203:   }
+16204: 
+16205:   .receiving-section .receiving-title {
+16206:     font-size: 29px !important;
+16207:   }
+16208: 
+16209:   .receiving-section .elder-names strong {
+16210:     font-size: 12px !important;
+16211:   }
+16212: 
+16213:   .receiving-section .receiving-heading span {
+16214:     font-size: 18px !important;
+16215:   }
+16216: 
+16217:   .receiving-section .receiver-info strong {
+16218:     font-size: 13px !important;
+16219:   }
+16220: 
+16221:   .receiving-section .receiving-note {
+16222:     font-size: 10.5px !important;
+16223:   }
+16224: }
+16225: 
+16226: 
+16227: /* FAMILY ELDERS — NAME SIZE FINAL */
+16228: .receiving-section .elder-names strong {
+16229:   font-size: 16px !important;
+16230:   line-height: 1.35 !important;
+16231: }
+16232: 
+16233: @media (max-width: 640px) {
+16234:   .receiving-section .elder-names strong {
+16235:     font-size: 16px !important;
+16236:   }
+16237: }
+16238: 
+16239: /* FAMILY ELDERS — EXACT 2 x 2 */
+16240: .receiving-section .elder-names {
+16241:   display: grid !important;
+16242:   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+16243:   width: 100% !important;
+16244:   max-width: 360px !important;
+16245:   margin: 6px auto 0 !important;
+16246:   gap: 7px 12px !important;
+16247:   align-items: center !important;
+16248:   text-align: center !important;
+16249: }
+16250: 
+16251: .receiving-section .elder-names strong {
+16252:   font-size: 16px !important;
+16253:   line-height: 1.25 !important;
+16254:   text-align: center !important;
+16255: }
+16256: 
+16257: /* dots ki zarurat nahi */
+16258: .receiving-section .elder-names i {
+16259:   display: none !important;
+16260: }
+16261: 
+16262: @media (max-width: 640px) {
+16263:   .receiving-section .elder-names {
+16264:     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+16265:     max-width: 340px !important;
+16266:     gap: 7px 8px !important;
+16267:   }
+16268: 
+16269:   .receiving-section .elder-names strong {
+16270:     font-size: 16px !important;
+16271:   }
+16272: }
+16273: 
+16274: /* =========================================================
+16275:    FINAL CLOSING — COMPACT + CENTERED FINAL
+16276: ========================================================= */
+16277: 
+16278: .final-closing {
+16279:   min-height: 0 !important;
+16280:   height: auto !important;
+16281:   padding: 0 !important;
+16282:   text-align: center !important;
+16283: }
+
+---
+16386:    ENDING SECTIONS — FINAL PREMIUM POLISH
+16387: ========================================================= */
+16388: 
+16389: /* ---------- FAMILY ---------- */
+16390: 
+16391: .receiving-section {
+16392:   min-height: 0 !important;
+16393:   height: auto !important;
+16394:   padding: 0 !important;
+16395:   text-align: center !important;
+16396: }
+16397: 
+16398: .receiving-section .receiving-inner {
+16399:   min-height: 0 !important;
+16400:   height: auto !important;
+16401:   padding: 24px 16px !important;
+16402:   display: flex !important;
+16403:   flex-direction: column !important;
+16404:   align-items: center !important;
+16405:   text-align: center !important;
+16406: }
+16407: 
+16408: .receiving-section .receiving-kicker {
+16409:   margin: 0 0 3px !important;
+16410:   font-size: 10px !important;
+16411:   letter-spacing: .16em !important;
+16412:   text-align: center !important;
+16413: }
+16414: 
+16415: .receiving-section .receiving-title {
+16416:   margin: 0 !important;
+16417:   font-size: 30px !important;
+16418:   line-height: 1.05 !important;
+16419:   text-align: center !important;
+16420: }
+16421: 
+16422: .receiving-section .receiving-gold-rule {
+16423:   margin: 8px auto 11px !important;
+16424: }
+16425: 
+16426: .receiving-section .family-elders {
+16427:   width: 100% !important;
+16428:   margin: 0 auto 11px !important;
+16429:   text-align: center !important;
+16430: }
+16431: 
+16432: .receiving-section .family-label {
+16433:   display: block !important;
+16434:   margin: 0 0 6px !important;
+16435:   font-size: 10px !important;
+16436:   letter-spacing: .13em !important;
+16437:   text-align: center !important;
+16438: }
+16439: 
+16440: .receiving-section .elder-names {
+16441:   width: 100% !important;
+16442:   max-width: 360px !important;
+16443:   margin: 0 auto !important;
+16444: 
+16445:   display: grid !important;
+16446:   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+16447: 
+16448:   gap: 8px 10px !important;
+16449:   align-items: center !important;
+16450:   justify-items: center !important;
+16451:   text-align: center !important;
+16452: }
+16453: 
+16454: .receiving-section .elder-names strong {
+16455:   width: 100% !important;
+16456:   font-size: 16px !important;
+16457:   line-height: 1.25 !important;
+16458:   font-weight: 600 !important;
+16459:   text-align: center !important;
+16460: }
+16461: 
+16462: .receiving-section .elder-names i {
+16463:   display: none !important;
+16464: }
+16465: 
+16466: .receiving-section .receiving-heading {
+16467:   width: 100% !important;
+16468:   margin: 8px auto 7px !important;
+16469:   text-align: center !important;
+16470: }
+16471: 
+16472: .receiving-section .receiving-heading small {
+16473:   display: block !important;
+16474:   margin-bottom: 2px !important;
+16475:   font-size: 9px !important;
+16476:   letter-spacing: .14em !important;
+16477:   text-align: center !important;
+16478: }
+16479: 
+16480: .receiving-section .receiving-heading span {
+16481:   display: block !important;
+16482:   font-size: 19px !important;
+16483:   line-height: 1.1 !important;
+16484:   text-align: center !important;
+16485: }
+16486: 
+16487: .receiving-section .receiving-list,
+16488: .receiving-section .receiving-person,
+16489: .receiving-section .receiver-info {
+16490:   width: 100% !important;
+16491:   margin-left: auto !important;
+16492:   margin-right: auto !important;
+16493:   text-align: center !important;
+16494:   justify-content: center !important;
+16495:   align-items: center !important;
+16496: }
+16497: 
+16498: .receiving-section .receiving-list {
+16499:   margin-top: 0 !important;
+16500:   margin-bottom: 5px !important;
+16501: }
+16502: 
+16503: .receiving-section .receiver-info strong {
+16504:   display: block !important;
+16505:   font-size: 14px !important;
+16506:   line-height: 1.25 !important;
+16507:   text-align: center !important;
+16508: }
+16509: 
+16510: .receiving-section .receiving-note {
+16511:   width: 100% !important;
+16512:   margin: 4px auto 0 !important;
+16513:   font-size: 11px !important;
+16514:   line-height: 1.4 !important;
+16515:   text-align: center !important;
+16516: }
+16517: 
+16518: 
+16519: /* ---------- FINAL CLOSING ---------- */
+16520: 
+16521: .final-closing {
+16522:   min-height: 0 !important;
+16523:   height: auto !important;
+16524:   padding: 0 !important;
+
+---
+16593: 
+16594: /* ---------- MOBILE ---------- */
+16595: 
+16596: @media (max-width: 640px) {
+16597: 
+16598:   .receiving-section .receiving-inner,
+16599:   .final-closing .closing-inner {
+16600:     padding-top: 20px !important;
+16601:     padding-bottom: 20px !important;
+16602:   }
+16603: 
+16604:   .receiving-section .receiving-title {
+16605:     font-size: 28px !important;
+16606:   }
+16607: 
+16608:   .receiving-section .elder-names {
+16609:     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+16610:     max-width: 340px !important;
+16611:     gap: 8px 7px !important;
+16612:   }
+16613: 
+16614:   .receiving-section .elder-names strong {
+16615:     font-size: 16px !important;
+16616:   }
+16617: 
+16618:   .receiving-section .receiving-heading span {
+16619:     font-size: 18px !important;
+16620:   }
+16621: 
+16622:   .final-closing .closing-title strong {
+16623:     font-size: 24px !important;
+16624:   }
+16625: 
+16626:   .final-closing .closing-couple {
+16627:     font-size: 22px !important;
+16628:   }
+16629: }
+16630: 
+16631: 
+16632: /* =========================================================
+16633:    LAST 4 SECTIONS — BALANCED SPACING FINAL
+16634: ========================================================= */
+16635: 
+16636: .rsvp .rsvp-inner,
+16637: .privacy-request .privacy-inner,
+16638: .receiving-section .receiving-inner,
+16639: .final-closing .closing-inner {
+16640:   padding-top: 38px !important;
+16641:   padding-bottom: 38px !important;
+16642: }
+16643: 
+16644: @media (max-width: 640px) {
+16645:   .rsvp .rsvp-inner,
+16646:   .privacy-request .privacy-inner,
+16647:   .receiving-section .receiving-inner,
+16648:   .final-closing .closing-inner {
+16649:     padding-top: 32px !important;
+16650:     padding-bottom: 32px !important;
+16651:   }
+16652: }
+16653: 
+16654: 
+16655: /* =========================================================
+16656:    MAIN INVITATION — BALANCED COMPACT SPACING
+16657:    Scratch + Nikkah + Mehndi + Baraat + Walima
+16658: ========================================================= */
+16659: 
+16660: /* Scratch / Date Reveal */
+16661: .scratch-section {
+
+---
+17421:     line-height: 1.4 !important;
+17422:   }
+17423: }
+17424: 
+17425: /* =========================================================
+17426:    END-OF-INVITATION — PHOTOGRAPHY PRIVACY MODAL
+17427: ========================================================= */
+17428: 
+17429: .privacy-modal[hidden] {
+17430:   display: none !important;
+17431: }
+17432: 
+17433: .privacy-modal {
+17434:   position: fixed;
+17435:   inset: 0;
+17436:   z-index: 99999;
+17437:   display: flex;
+17438:   align-items: center;
+17439:   justify-content: center;
+17440:   padding: 22px;
+17441: }
+17442: 
+17443: .privacy-modal-backdrop {
+17444:   position: absolute;
+17445:   inset: 0;
+17446:   background: rgba(12, 35, 27, 0.76);
+17447:   backdrop-filter: blur(8px);
+17448:   -webkit-backdrop-filter: blur(8px);
+17449: }
+17450: 
+17451: .privacy-modal-card {
+17452:   position: relative;
+17453:   z-index: 1;
+17454:   width: min(100%, 410px);
+17455:   max-height: calc(100vh - 36px);
+17456:   overflow-y: auto;
+17457:   padding: 30px 26px 22px;
+17458:   text-align: center;
+17459: 
+17460:   background:
+17461:     radial-gradient(circle at top, rgba(198, 173, 128, 0.13), transparent 35%),
+17462:     #fffaf0;
+17463: 
+17464:   border: 1px solid rgba(198, 173, 128, 0.85);
+17465:   border-radius: 24px;
+17466: 
+17467:   box-shadow:
+17468:     0 28px 70px rgba(4, 24, 17, 0.35),
+17469:     inset 0 0 0 5px rgba(255, 255, 255, 0.45);
+17470: 
+17471:   animation: privacyModalReveal 0.55s cubic-bezier(.2,.8,.2,1) both;
+17472: }
+17473: 
+17474: .privacy-modal-card::before {
+17475:   content: "";
+17476:   position: absolute;
+17477:   inset: 8px;
+17478:   pointer-events: none;
+17479:   border: 1px solid rgba(198, 173, 128, 0.28);
+17480:   border-radius: 18px;
+17481: }
+17482: 
+17483: .privacy-modal-close {
+17484:   position: absolute;
+17485:   top: 12px;
+17486:   right: 14px;
+17487:   z-index: 3;
+17488: 
+17489:   width: 32px;
+17490:   height: 32px;
+17491:   padding: 0;
+17492: 
+17493:   border: 0;
+17494:   background: transparent;
+17495:   color: #315343;
+17496: 
+17497:   font-family: Georgia, serif;
+
+---
+17500:   line-height: 30px;
+17501: 
+17502:   cursor: pointer;
+17503: }
+17504: 
+17505: .privacy-modal-monogram {
+17506:   margin-bottom: 9px;
+17507: 
+17508:   color: #315343;
+17509:   font-family: "Cormorant Garamond", Georgia, serif;
+17510:   font-size: 19px;
+17511:   font-weight: 600;
+17512:   letter-spacing: .18em;
+17513: }
+17514: 
+17515: .privacy-modal-monogram span {
+17516:   color: #b3945f;
+17517:   font-style: italic;
+17518: }
+17519: 
+17520: .privacy-modal-icon {
+17521:   width: 52px;
+17522:   height: 52px;
+17523:   margin: 0 auto 11px;
+17524: 
+17525:   display: flex;
+17526:   align-items: center;
+17527:   justify-content: center;
+17528: 
+17529:   color: #b3945f;
+17530:   border: 1px solid rgba(179, 148, 95, 0.55);
+17531:   border-radius: 50%;
+17532:   background: rgba(255,255,255,.42);
+17533: }
+17534: 
+17535: .privacy-modal-icon svg {
+17536:   width: 29px;
+17537:   height: 29px;
+17538:   fill: none;
+17539:   stroke: currentColor;
+17540:   stroke-width: 1.7;
+17541:   stroke-linecap: round;
+17542:   stroke-linejoin: round;
+17543: }
+17544: 
+17545: .privacy-modal-eyebrow {
+17546:   margin-bottom: 7px;
+17547: 
+17548:   color: #987b49;
+17549:   font-family: "DM Sans", sans-serif;
+17550:   font-size: 9px;
+17551:   font-weight: 600;
+17552:   letter-spacing: .24em;
+17553:   text-transform: uppercase;
+17554: }
+17555: 
+17556: .privacy-modal-card h2 {
+17557:   margin: 0 auto;
+17558:   max-width: 330px;
+17559: 
+17560:   color: #315343;
+17561:   font-family: "Cormorant Garamond", Georgia, serif;
+17562:   font-size: 29px;
+17563:   font-weight: 400;
+17564:   line-height: 1.02;
+17565: }
+17566: 
+17567: .privacy-modal-card h2 strong {
+17568:   display: block;
+17569:   margin-top: 3px;
+17570:   color: #173f30;
+17571:   font-weight: 600;
+17572: }
+17573: 
+17574: .privacy-modal-divider {
+17575:   width: 118px;
+17576:   margin: 15px auto;
+17577: 
+17578:   display: flex;
+17579:   align-items: center;
+17580:   justify-content: center;
+17581:   gap: 9px;
+17582: 
+17583:   color: #b3945f;
+17584: }
+17585: 
+17586: .privacy-modal-divider span {
+17587:   width: 40px;
+17588:   height: 1px;
+17589:   background: rgba(179, 148, 95, .55);
+17590: }
+17591: 
+17592: .privacy-modal-divider b {
+17593:   font-size: 9px;
+17594:   font-weight: 400;
+17595: }
+17596: 
+17597: #privacy-modal-message,
+17598: .privacy-modal-message-secondary {
+17599:   max-width: 340px;
+17600:   margin: 0 auto;
+17601: 
+17602:   color: #4e5d55;
+17603:   font-family: "DM Sans", sans-serif;
+17604:   font-size: 12px;
+17605:   font-weight: 400;
+17606:   line-height: 1.65;
+17607: }
+17608: 
+17609: .privacy-modal-message-secondary {
+17610:   margin-top: 9px;
+17611:   color: #68746e;
+17612:   font-size: 11px;
+17613: }
+17614: 
+17615: .privacy-modal-note {
+17616:   width: min(100%, 330px);
+17617:   margin: 16px auto 15px;
+17618:   padding: 10px 12px;
+17619: 
+17620:   color: #315343;
+17621:   background: rgba(49, 83, 67, .055);
+17622:   border-top: 1px solid rgba(179, 148, 95, .35);
+17623:   border-bottom: 1px solid rgba(179, 148, 95, .35);
+17624: 
+17625:   font-family: "Cormorant Garamond", Georgia, serif;
+17626:   font-size: 15px;
+17627:   font-style: italic;
+17628:   font-weight: 600;
+17629:   line-height: 1.3;
+17630: }
+17631: 
+17632: .privacy-modal-accept {
+17633:   position: relative;
+17634:   z-index: 2;
+17635: 
+17636:   width: min(100%, 315px);
+17637:   min-height: 44px;
+17638:   padding: 11px 16px;
+17639: 
+17640:   border: 1px solid #315343;
+17641:   border-radius: 999px;
+17642:   background: #315343;
+17643:   color: #fffaf0;
+17644: 
+17645:   font-family: "DM Sans", sans-serif;
+17646:   font-size: 10px;
+
+---
+17650:   cursor: pointer;
+17651: 
+17652:   box-shadow: 0 8px 22px rgba(49,83,67,.18);
+17653: }
+17654: 
+17655: .privacy-modal-flourish {
+17656:   margin-top: 11px;
+17657:   color: #b3945f;
+17658:   font-family: Georgia, serif;
+17659:   font-size: 18px;
+17660: }
+17661: 
+17662: @keyframes privacyModalReveal {
+17663:   from {
+17664:     opacity: 0;
+17665:     transform: translateY(18px) scale(.96);
+17666:   }
+17667: 
+17668:   to {
+17669:     opacity: 1;
+17670:     transform: translateY(0) scale(1);
+17671:   }
+17672: }
+17673: 
+17674: @media (max-width: 640px) {
+17675:   .privacy-modal {
+17676:     padding: 16px;
+17677:   }
+17678: 
+17679:   .privacy-modal-card {
+17680:     width: min(100%, 365px);
+17681:     padding: 25px 20px 18px;
+17682:     border-radius: 21px;
+17683:   }
+17684: 
+17685:   .privacy-modal-icon {
+17686:     width: 46px;
+17687:     height: 46px;
+17688:     margin-bottom: 9px;
+17689:   }
+17690: 
+17691:   .privacy-modal-icon svg {
+17692:     width: 26px;
+17693:     height: 26px;
+17694:   }
+17695: 
+17696:   .privacy-modal-card h2 {
+17697:     font-size: 26px;
+17698:   }
+17699: 
+17700:   #privacy-modal-message {
+17701:     font-size: 11.5px;
+17702:   }
+17703: 
+17704:   .privacy-modal-message-secondary {
+17705:     font-size: 10.5px;
+17706:   }
+17707: 
+17708:   .privacy-modal-note {
+17709:     margin-top: 13px;
+17710:     margin-bottom: 13px;
+17711:     font-size: 14px;
+17712:   }
+17713: 
+17714:   .privacy-modal-accept {
+17715:     min-height: 42px;
+17716:     font-size: 9.5px;
+17717:   }
+17718: }
+17719: 
+17720: @media (prefers-reduced-motion: reduce) {
+17721:   .privacy-modal-card {
+17722:     animation: none;
+17723:   }
+17724: }
+17725: 
+17726: 
+17727: /* =========================================================
+17728:    PRIVACY MODAL — SMOOTH ENTRANCE
+17729: ========================================================= */
+17730: 
+17731: .privacy-modal {
+17732:   opacity: 0;
+17733:   visibility: hidden;
+17734:   pointer-events: none;
+17735: 
+17736:   transition:
+17737:     opacity 0.45s ease,
+17738:     visibility 0.45s ease;
+17739: }
+17740: 
+17741: .privacy-modal.is-visible {
+17742:   opacity: 1;
+17743:   visibility: visible;
+17744:   pointer-events: auto;
+17745: }
+17746: 
+17747: .privacy-modal-backdrop {
+17748:   opacity: 0;
+17749:   transition:
+17750:     opacity 0.55s ease,
+17751:     backdrop-filter 0.55s ease;
+17752: }
+17753: 
+17754: .privacy-modal.is-visible .privacy-modal-backdrop {
+17755:   opacity: 1;
+17756: }
+17757: 
+17758: .privacy-modal-card {
+17759:   opacity: 0;
+17760:   transform: translateY(28px) scale(0.96);
+17761:   animation: none !important;
+17762: 
+17763:   transition:
+17764:     opacity 0.55s ease 0.12s,
+17765:     transform 0.65s cubic-bezier(.22, 1, .36, 1) 0.12s;
+17766: }
+17767: 
+17768: .privacy-modal.is-visible .privacy-modal-card {
+17769:   opacity: 1;
+17770:   transform: translateY(0) scale(1);
+17771: }
+17772: 
+17773: @media (prefers-reduced-motion: reduce) {
+17774:   .privacy-modal,
+17775:   .privacy-modal-backdrop,
+17776:   .privacy-modal-card {
+17777:     transition: none !important;
+17778:   }
+17779: }
+17780: 
+17781: 
+17782: /* =========================================================
+17783:    THANK YOU + RSVP REMINDER MODAL
+17784: ========================================================= */
+17785: 
+17786: .rsvp-reminder-modal[hidden] {
+17787:   display: none !important;
+17788: }
+17789: 
+17790: .rsvp-reminder-modal {
+17791:   position: fixed;
+17792:   inset: 0;
+17793:   z-index: 100000;
+17794: 
+17795:   display: flex;
+17796:   align-items: center;
+17797:   justify-content: center;
+17798:   padding: 22px;
+17799: 
+17800:   opacity: 0;
+17801:   visibility: hidden;
+17802:   pointer-events: none;
+17803: 
+17804:   transition:
+17805:     opacity .45s ease,
+17806:     visibility .45s ease;
+17807: }
+17808: 
+17809: .rsvp-reminder-modal.is-visible {
+17810:   opacity: 1;
+17811:   visibility: visible;
+17812:   pointer-events: auto;
+17813: }
+17814: 
+17815: .rsvp-reminder-backdrop {
+17816:   position: absolute;
+17817:   inset: 0;
+17818: 
+17819:   background: rgba(12, 35, 27, .78);
+17820:   backdrop-filter: blur(8px);
+17821:   -webkit-backdrop-filter: blur(8px);
+17822: 
+17823:   opacity: 0;
+17824:   transition: opacity .55s ease;
+17825: }
+17826: 
+17827: .rsvp-reminder-modal.is-visible .rsvp-reminder-backdrop {
+17828:   opacity: 1;
+17829: }
+17830: 
+17831: .rsvp-reminder-card {
+17832:   position: relative;
+17833:   z-index: 1;
+17834: 
+17835:   width: min(100%, 410px);
+17836:   max-height: calc(100vh - 36px);
+17837:   overflow-y: auto;
+17838: 
+17839:   padding: 30px 26px 21px;
+17840: 
+17841:   text-align: center;
+17842: 
+17843:   background:
+17844:     radial-gradient(
+17845:       circle at top,
+
+---
+17861:   transition:
+17862:     opacity .55s ease .12s,
+17863:     transform .65s cubic-bezier(.22, 1, .36, 1) .12s;
+17864: }
+17865: 
+17866: .rsvp-reminder-modal.is-visible .rsvp-reminder-card {
+17867:   opacity: 1;
+17868:   transform: translateY(0) scale(1);
+17869: }
+17870: 
+17871: .rsvp-reminder-card::before {
+17872:   content: "";
+17873:   position: absolute;
+17874:   inset: 8px;
+17875: 
+17876:   pointer-events: none;
+17877: 
+17878:   border: 1px solid rgba(198, 173, 128, .28);
+17879:   border-radius: 18px;
+17880: }
+17881: 
+17882: .rsvp-reminder-close {
+17883:   position: absolute;
+17884:   top: 12px;
+17885:   right: 14px;
+17886:   z-index: 3;
+17887: 
+17888:   width: 32px;
+17889:   height: 32px;
+17890:   padding: 0;
+17891: 
+17892:   border: 0;
+17893:   background: transparent;
+17894: 
+17895:   color: #315343;
+17896: 
+
+---
+17900:   line-height: 30px;
+17901: 
+17902:   cursor: pointer;
+17903: }
+17904: 
+17905: .rsvp-reminder-monogram {
+17906:   margin-bottom: 9px;
+17907: 
+17908:   color: #315343;
+17909: 
+17910:   font-family: "Cormorant Garamond", Georgia, serif;
+17911:   font-size: 19px;
+17912:   font-weight: 600;
+17913:   letter-spacing: .18em;
+17914: }
+17915: 
+17916: .rsvp-reminder-monogram span {
+17917:   color: #b3945f;
+17918:   font-style: italic;
+17919: }
+17920: 
+17921: .rsvp-reminder-icon {
+17922:   width: 52px;
+17923:   height: 52px;
+17924:   margin: 0 auto 11px;
+17925: 
+17926:   display: flex;
+17927:   align-items: center;
+17928:   justify-content: center;
+17929: 
+17930:   color: #b3945f;
+17931: 
+17932:   border: 1px solid rgba(179, 148, 95, .55);
+17933:   border-radius: 50%;
+17934: 
+17935:   background: rgba(255, 255, 255, .42);
+17936: }
+17937: 
+17938: .rsvp-reminder-icon svg {
+17939:   width: 29px;
+17940:   height: 29px;
+17941: 
+17942:   fill: none;
+17943:   stroke: currentColor;
+17944:   stroke-width: 1.7;
+17945:   stroke-linecap: round;
+17946:   stroke-linejoin: round;
+17947: }
+17948: 
+17949: .rsvp-reminder-eyebrow {
+17950:   margin-bottom: 7px;
+17951: 
+17952:   color: #987b49;
+17953: 
+17954:   font-family: "DM Sans", sans-serif;
+17955:   font-size: 9px;
+17956:   font-weight: 600;
+17957:   letter-spacing: .24em;
+17958:   text-transform: uppercase;
+17959: }
+17960: 
+17961: .rsvp-reminder-card h2 {
+17962:   max-width: 330px;
+17963:   margin: 0 auto;
+17964: 
+17965:   color: #315343;
+17966: 
+17967:   font-family: "Cormorant Garamond", Georgia, serif;
+17968:   font-size: 29px;
+17969:   font-weight: 400;
+17970:   line-height: 1.02;
+17971: }
+17972: 
+17973: .rsvp-reminder-card h2 strong {
+17974:   display: block;
+17975:   margin-top: 3px;
+17976: 
+17977:   color: #173f30;
+17978:   font-weight: 600;
+17979: }
+17980: 
+17981: .rsvp-reminder-divider {
+17982:   width: 118px;
+17983:   margin: 15px auto;
+17984: 
+17985:   display: flex;
+17986:   align-items: center;
+17987:   justify-content: center;
+17988:   gap: 9px;
+17989: 
+17990:   color: #b3945f;
+17991: }
+17992: 
+17993: .rsvp-reminder-divider span {
+17994:   width: 40px;
+17995:   height: 1px;
+17996:   background: rgba(179, 148, 95, .55);
+17997: }
+17998: 
+17999: .rsvp-reminder-divider b {
+18000:   font-size: 9px;
+18001:   font-weight: 400;
+18002: }
+18003: 
+18004: .rsvp-reminder-lead,
+18005: .rsvp-reminder-copy {
+18006:   max-width: 340px;
+18007:   margin: 0 auto;
+18008: 
+18009:   color: #4e5d55;
+18010: 
+18011:   font-family: "DM Sans", sans-serif;
+18012:   font-size: 12px;
+18013:   line-height: 1.65;
+18014: }
+18015: 
+18016: .rsvp-reminder-lead {
+18017:   color: #315343;
+18018:   font-weight: 500;
+18019: }
+18020: 
+18021: .rsvp-reminder-copy {
+18022:   margin-top: 9px;
+18023:   color: #68746e;
+18024:   font-size: 11px;
+18025: }
+18026: 
+18027: .rsvp-reminder-note {
+18028:   width: min(100%, 330px);
+18029:   margin: 16px auto 15px;
+18030:   padding: 10px 12px;
+18031: 
+18032:   color: #315343;
+18033:   background: rgba(49, 83, 67, .055);
+18034: 
+18035:   border-top: 1px solid rgba(179, 148, 95, .35);
+18036:   border-bottom: 1px solid rgba(179, 148, 95, .35);
+18037: 
+18038:   font-family: "Cormorant Garamond", Georgia, serif;
+18039:   font-size: 15px;
+18040:   font-style: italic;
+18041:   font-weight: 600;
+18042:   line-height: 1.3;
+18043: }
+18044: 
+18045: .rsvp-reminder-action {
+18046:   position: relative;
+18047:   z-index: 2;
+18048: 
+18049:   width: min(100%, 315px);
+18050:   min-height: 44px;
+18051:   padding: 11px 16px;
+18052: 
+18053:   border: 1px solid #315343;
+18054:   border-radius: 999px;
+18055: 
+18056:   background: #315343;
+18057:   color: #fffaf0;
+18058: 
+18059:   font-family: "DM Sans", sans-serif;
+
+---
+18064:   cursor: pointer;
+18065: 
+18066:   box-shadow: 0 8px 22px rgba(49, 83, 67, .18);
+18067: }
+18068: 
+18069: .rsvp-reminder-later {
+18070:   position: relative;
+18071:   z-index: 2;
+18072: 
+18073:   display: block;
+18074:   margin: 10px auto 0;
+18075:   padding: 5px 12px;
+18076: 
+18077:   border: 0;
+18078:   background: transparent;
+18079: 
+18080:   color: #7d887f;
+18081: 
+18082:   font-family: "DM Sans", sans-serif;
+18083:   font-size: 9px;
+
+---
+18085:   text-transform: uppercase;
+18086: 
+18087:   cursor: pointer;
+18088: }
+18089: 
+18090: .rsvp-reminder-flourish {
+18091:   margin-top: 8px;
+18092: 
+18093:   color: #b3945f;
+18094: 
+18095:   font-family: Georgia, serif;
+18096:   font-size: 18px;
+18097: }
+18098: 
+18099: body.privacy-modal-open,
+18100: body.rsvp-reminder-open {
+18101:   overflow: hidden;
+18102: }
+18103: 
+18104: @media (max-width: 640px) {
+18105: 
+18106:   .rsvp-reminder-modal {
+18107:     padding: 16px;
+18108:   }
+18109: 
+18110:   .rsvp-reminder-card {
+18111:     width: min(100%, 365px);
+18112:     padding: 25px 20px 18px;
+18113:     border-radius: 21px;
+18114:   }
+18115: 
+18116:   .rsvp-reminder-icon {
+18117:     width: 46px;
+18118:     height: 46px;
+18119:     margin-bottom: 9px;
+18120:   }
+18121: 
+18122:   .rsvp-reminder-icon svg {
+18123:     width: 26px;
+18124:     height: 26px;
+18125:   }
+18126: 
+18127:   .rsvp-reminder-card h2 {
+18128:     font-size: 26px;
+18129:   }
+18130: 
+18131:   .rsvp-reminder-lead {
+18132:     font-size: 11.5px;
+18133:   }
+18134: 
+18135:   .rsvp-reminder-copy {
+18136:     font-size: 10.5px;
+18137:   }
+18138: 
+18139:   .rsvp-reminder-note {
+18140:     margin-top: 13px;
+18141:     margin-bottom: 13px;
+18142:     font-size: 14px;
+18143:   }
+18144: 
+18145:   .rsvp-reminder-action {
+18146:     min-height: 42px;
+18147:     font-size: 9.5px;
+18148:   }
+18149: }
+18150: 
+18151: @media (prefers-reduced-motion: reduce) {
+18152: 
+18153:   .rsvp-reminder-modal,
+18154:   .rsvp-reminder-backdrop,
+18155:   .rsvp-reminder-card {
+18156:     transition: none !important;
+18157:   }
+18158: }
+18159: 
+18160: 
+18161: /* =========================================================
+18162:    RSVP REMINDER — DISTINCT CELEBRATION DESIGN
+18163: ========================================================= */
+18164: 
+18165: .rsvp-reminder-card {
+18166:   overflow: hidden !important;
+18167: 
+18168:   background:
+18169:     radial-gradient(
+18170:       circle at 50% -10%,
+18171:       rgba(214, 184, 123, .22),
+18172:       transparent 38%
+18173:     ),
+18174:     linear-gradient(
+18175:       160deg,
+18176:       #234b3b 0%,
+18177:       #173f30 55%,
+18178:       #102f24 100%
+18179:     ) !important;
+
+---
+18183:   box-shadow:
+18184:     0 30px 80px rgba(5, 25, 18, .48),
+18185:     inset 0 0 0 5px rgba(255, 250, 240, .035) !important;
+18186: }
+18187: 
+18188: .rsvp-reminder-card::before {
+18189:   inset: 9px !important;
+18190: 
+18191:   border:
+18192:     1px solid rgba(215, 184, 120, .25) !important;
+18193: 
+18194:   border-radius: 17px !important;
+18195: }
+18196: 
+18197: /* decorative glow */
+18198: .rsvp-reminder-card::after {
+18199:   content: "✦";
+18200:   position: absolute;
+18201:   top: 17px;
+18202:   left: 20px;
+18203: 
+18204:   color: rgba(215, 184, 120, .48);
+18205: 
+18206:   font-family: Georgia, serif;
+18207:   font-size: 11px;
+18208: 
+18209:   text-shadow:
+18210:     28px 11px 0 rgba(215, 184, 120, .18),
+18211:     345px 4px 0 rgba(215, 184, 120, .38);
+18212: 
+18213:   pointer-events: none;
+18214: }
+18215: 
+18216: .rsvp-reminder-close {
+18217:   color: rgba(255, 250, 240, .72) !important;
+18218: }
+18219: 
+18220: .rsvp-reminder-monogram {
+18221:   position: relative;
+18222:   z-index: 2;
+18223: 
+18224:   color: #fff7e7 !important;
+18225:   font-size: 18px !important;
+18226: }
+18227: 
+18228: .rsvp-reminder-monogram span {
+18229:   color: #d6b878 !important;
+18230: }
+18231: 
+18232: /* Gold celebration emblem */
+18233: .rsvp-reminder-icon {
+18234:   position: relative;
+18235:   z-index: 2;
+18236: 
+18237:   width: 58px !important;
+18238:   height: 58px !important;
+18239:   margin: 2px auto 13px !important;
+18240: 
+18241:   color: #e0c488 !important;
+18242: 
+18243:   border:
+18244:     1px solid rgba(224, 196, 136, .68) !important;
+18245: 
+18246:   background:
+18247:     radial-gradient(
+
+---
+18253:   box-shadow:
+18254:     0 0 0 5px rgba(224, 196, 136, .045),
+18255:     0 8px 25px rgba(0, 0, 0, .12) !important;
+18256: }
+18257: 
+18258: .rsvp-reminder-icon svg {
+18259:   stroke: #e0c488 !important;
+18260: }
+18261: 
+18262: .rsvp-reminder-eyebrow {
+18263:   position: relative;
+18264:   z-index: 2;
+18265: 
+18266:   color: #d6b878 !important;
+18267: 
+18268:   font-size: 9px !important;
+18269:   letter-spacing: .3em !important;
+18270: }
+18271: 
+18272: .rsvp-reminder-card h2 {
+18273:   position: relative;
+18274:   z-index: 2;
+18275: 
+18276:   color: #fff7e7 !important;
+18277: 
+18278:   font-size: 30px !important;
+18279:   line-height: 1.02 !important;
+18280: }
+18281: 
+18282: .rsvp-reminder-card h2 strong {
+18283:   color: #e0c488 !important;
+18284: 
+18285:   font-size: 34px !important;
+18286:   font-style: italic;
+18287:   font-weight: 500 !important;
+18288: }
+18289: 
+18290: .rsvp-reminder-divider {
+18291:   position: relative;
+18292:   z-index: 2;
+18293: 
+18294:   color: #d6b878 !important;
+18295: }
+18296: 
+18297: .rsvp-reminder-divider span {
+18298:   background:
+18299:     linear-gradient(
+18300:       90deg,
+18301:       transparent,
+18302:       rgba(214, 184, 120, .7)
+18303:     ) !important;
+18304: }
+18305: 
+18306: .rsvp-reminder-divider span:last-child {
+18307:   background:
+18308:     linear-gradient(
+18309:       90deg,
+18310:       rgba(214, 184, 120, .7),
+18311:       transparent
+18312:     ) !important;
+18313: }
+18314: 
+18315: .rsvp-reminder-lead {
+18316:   position: relative;
+18317:   z-index: 2;
+18318: 
+18319:   color: #fff7e7 !important;
+18320: 
+18321:   font-family:
+18322:     "Cormorant Garamond",
+18323:     Georgia,
+18324:     serif !important;
+18325: 
+18326:   font-size: 16px !important;
+18327:   line-height: 1.4 !important;
+18328: }
+18329: 
+18330: .rsvp-reminder-copy {
+18331:   position: relative;
+18332:   z-index: 2;
+18333: 
+18334:   color: rgba(255, 250, 240, .74) !important;
+18335: 
+18336:   font-size: 10.5px !important;
+18337:   line-height: 1.65 !important;
+18338: }
+18339: 
+18340: /* RSVP reason highlighted as elegant inset */
+18341: .rsvp-reminder-note {
+18342:   position: relative;
+18343:   z-index: 2;
+18344: 
+18345:   padding: 11px 14px !important;
+18346: 
+18347:   color: #f3dfb0 !important;
+18348: 
+18349:   background:
+18350:     rgba(255, 250, 240, .055) !important;
+18351: 
+18352:   border-top:
+18353:     1px solid rgba(214, 184, 120, .35) !important;
+18354: 
+18355:   border-bottom:
+
+---
+18358:   font-size: 14px !important;
+18359:   font-weight: 500 !important;
+18360: }
+18361: 
+18362: /* Main CTA becomes gold */
+18363: .rsvp-reminder-action {
+18364:   position: relative;
+18365:   z-index: 2;
+18366: 
+18367:   border:
+18368:     1px solid #dfc183 !important;
+18369: 
+18370:   background:
+18371:     linear-gradient(
+18372:       135deg,
+18373:       #e3c98f,
+18374:       #cba766
+18375:     ) !important;
+18376: 
+18377:   color: #173f30 !important;
+
+---
+18385:   transition:
+18386:     transform .25s ease,
+18387:     box-shadow .25s ease !important;
+18388: }
+18389: 
+18390: .rsvp-reminder-action:hover {
+18391:   transform: translateY(-2px);
+18392: 
+18393:   box-shadow:
+18394:     0 12px 30px rgba(0, 0, 0, .24) !important;
+18395: }
+18396: 
+18397: .rsvp-reminder-later {
+18398:   color:
+18399:     rgba(255, 250, 240, .58) !important;
+18400: }
+18401: 
+18402: .rsvp-reminder-flourish {
+18403:   position: relative;
+18404:   z-index: 2;
+18405: 
+18406:   color: #d6b878 !important;
+18407: }
+18408: 
+18409: /* Different entrance from Privacy popup */
+18410: .rsvp-reminder-card {
+18411:   transform:
+18412:     translateY(35px)
+18413:     scale(.93) !important;
+18414: }
+18415: 
+18416: .rsvp-reminder-modal.is-visible
+18417: .rsvp-reminder-card {
+18418:   transform:
+18419:     translateY(0)
+18420:     scale(1) !important;
+18421: }
+18422: 
+18423: @media (max-width: 640px) {
+18424: 
+18425:   .rsvp-reminder-card {
+18426:     padding:
+18427:       25px 20px 18px !important;
+18428:   }
+18429: 
+18430:   .rsvp-reminder-icon {
+18431:     width: 51px !important;
+18432:     height: 51px !important;
+18433:   }
+18434: 
+18435:   .rsvp-reminder-card h2 {
+18436:     font-size: 27px !important;
+18437:   }
+18438: 
+18439:   .rsvp-reminder-card h2 strong {
+18440:     font-size: 31px !important;
+18441:   }
+18442: 
+18443:   .rsvp-reminder-lead {
+18444:     font-size: 15px !important;
+18445:   }
+18446: }
+18447: 
+18448: 
+18449: 
+18450: /* =========================================================
+18451:    PRACTICAL INVITATION FEATURES
+18452: ========================================================= */
+18453: 
+18454: .event-smart-actions {
+18455:   position: relative;
+18456:   z-index: 3;
+18457: 
+
+---
+18506:   background:
+18507:     #fffaf0;
+18508: }
+18509: 
+18510: 
+18511: /* RSVP DEADLINE */
+18512: 
+18513: .rsvp-deadline {
+18514:   width: min(100%, 440px);
+18515: 
+18516:   margin:
+18517:     0 auto 20px;
+18518: 
+18519:   padding:
+18520:     11px 14px;
+18521: 
+18522:   text-align: center;
+18523: 
+18524:   color: #59675f;
+18525: 
+18526:   background:
+18527:     rgba(179,148,95,.055);
+
+---
+18540: 
+18541:   font-size: 10px;
+18542:   line-height: 1.55;
+18543: }
+18544: 
+18545: .rsvp-deadline span {
+18546:   color: #b3945f;
+18547: }
+18548: 
+18549: .rsvp-deadline strong {
+18550:   color: #315343;
+18551: }
+18552: 
+18553: 
+18554: /* EVENT DAY PANEL */
+18555: 
+18556: .event-day-panel[hidden] {
+18557:   display: none !important;
+18558: }
+18559: 
+18560: .event-day-panel {
+18561:   position: fixed;
+18562: 
+18563:   left: 50%;
+
+---
+19439:   margin: 0 !important;
+19440:   box-sizing: border-box !important;
+19441: }
+19442: 
+19443: 
+19444: /* RSVP MOBILE BOTANICAL DESIGN V1 */
+19445: /* Scope is deliberately restricted to RSVP and privacy request. */
+19446: .rsvp {
+19447:   isolation:isolate;
+19448:   padding:clamp(64px,9vw,105px) 18px 70px !important;
+19449:   background:radial-gradient(ellipse at 50% 32%,#164534 0%,#0d3024 56%,#09251d 100%) !important;
+19450:   color:#fff9e9;
+19451: }
+19452: .rsvp::before {
+19453:   content:"";position:absolute;z-index:-1;inset:10px 10px 0;
+19454:   border:1px solid rgba(214,174,100,.32);
+19455:   border-radius:90px 90px 0 0;
+19456:   pointer-events:none;
+19457: }
+19458: .rsvp-inner {max-width:470px !important;}
+19459: .rsvp-monogram {margin-bottom:18px !important;color:#e6c48a !important;font-size:21px !important;letter-spacing:.15em !important;}
+19460: .rsvp-monogram span {font-size:32px !important;}
+19461: .rsvp .eyebrow,.rsvp .section-kicker {color:#e6c48a !important;letter-spacing:.30em !important;}
+19462: .rsvp .section-title {font-size:clamp(29px,8.5vw,44px) !important;line-height:1.15 !important;color:#e8c58b !important;letter-spacing:.12em !important;}
+19463: .rsvp .section-copy {max-width:390px !important;color:#f8f1e5 !important;font-family:Georgia,serif !important;font-size:clamp(16px,4.2vw,19px) !important;line-height:1.55 !important;}
+19464: .rsvp-divider {margin:22px auto 24px !important;}
+19465: .rsvp-divider b {color:#dfbd7b !important;}
+19466: .rsvp-choice {display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px !important;margin-top:18px !important;}
+19467: .rsvp-option {
+19468:   position:relative;display:grid !important;grid-template-columns:62px minmax(0,1fr) 18px !important;
+19469:   grid-template-rows:auto auto;align-items:center;text-align:left !important;
+19470:   column-gap:14px !important;min-height:102px !important;
+19471:   padding:16px 19px !important;border-radius:28px !important;
+19472:   border:2px solid #d4a75f !important;
+19473:   background:linear-gradient(135deg,rgba(55,107,77,.70),rgba(13,57,42,.94)) !important;
+19474:   box-shadow:inset 0 0 0 3px rgba(255,245,214,.10),0 9px 25px rgba(0,0,0,.16) !important;
+19475:   color:#fff8e8 !important;
+19476: }
+19477: .rsvp-option::after {content:'›';grid-column:3;grid-row:1 / span 2;font-family:Georgia,serif;font-size:34px;line-height:1;color:#e5bd7e;}
+19478: .rsvp-option-icon {grid-column:1;grid-row:1 / span 2;margin:0 !important;width:55px !important;height:55px !important;border:2px solid #e7c48c !important;border-radius:50%;color:#e7c48c !important;font-size:27px !important;}
+19479: .rsvp-option strong {grid-column:2;grid-row:1;font-family:Georgia,serif !important;font-size:clamp(19px,5.3vw,25px) !important;font-style:italic;font-weight:400 !important;letter-spacing:-.025em;line-height:1.2;}
+19480: .rsvp-option small {grid-column:2;grid-row:2;margin-top:4px !important;color:rgba(255,250,237,.80) !important;font-size:13px !important;letter-spacing:0 !important;line-height:1.35;}
+19481: .rsvp-option[data-rsvp="no"] {background:linear-gradient(135deg,#fffcf4,#e8dcc8) !important;color:#18382c !important;border-color:#bd8c4d !important;}
+19482: .rsvp-option[data-rsvp="no"] strong {color:#17382c !important;}
+19483: .rsvp-option[data-rsvp="no"] small {color:#675c50 !important;}
+19484: .rsvp-option[data-rsvp="no"] .rsvp-option-icon {color:#a7763b !important;border-color:#a7763b !important;}
+19485: .rsvp-option[data-rsvp="no"]::after {color:#a7763b;}
+19486: .rsvp-option.selected {outline:2px solid #f7dfab !important;outline-offset:3px !important;}
+19487: .rsvp-option:focus-visible {outline:3px solid #fff2b9 !important;outline-offset:4px !important;}
+19488: .rsvp-details,.rsvp-success {border-color:rgba(223,187,121,.6) !important;}
+19489: /* Respect / photography request: same ivory botanical treatment as approved mockup. */
+19490: .privacy-request {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#fffdf7 0%,#f5ead7 100%) !important;color:#17392d !important;padding:58px 18px 70px !important;}
+19491: .privacy-request::before,.privacy-request::after {content:'❦';position:absolute;z-index:-1;color:rgba(170,126,64,.20);font-family:Georgia,serif;font-size:125px;line-height:1;pointer-events:none;}
+19492: .privacy-request::before {left:-24px;top:30px;transform:rotate(-24deg);}
+19493: .privacy-request::after {right:-24px;bottom:12px;transform:rotate(145deg);}
+19494: .privacy-request .privacy-inner {max-width:470px !important;margin:auto !important;padding:0 7px !important;}
+19495: .privacy-request .privacy-icon {width:76px !important;height:76px !important;margin:0 auto 20px !important;border:1px solid rgba(175,122,55,.38) !important;border-radius:50%;box-shadow:0 0 0 8px rgba(190,144,76,.07);color:#9c713e !important;display:flex;align-items:center;justify-content:center;}
+19496: .privacy-request .privacy-icon svg {width:42px !important;height:42px !important;}
+19497: .privacy-request .eyebrow {color:#9a6535 !important;letter-spacing:.24em !important;font-size:11px !important;margin:0 auto 10px !important;}
+19498: .privacy-request .section-title {color:#12392d !important;font-family:Georgia,serif !important;font-style:italic !important;font-weight:400 !important;font-size:clamp(35px,9vw,48px) !important;line-height:1.12 !important;margin:0 auto 20px !important;}
+19499: .privacy-request .privacy-divider {margin:17px auto 23px !important;}
+19500: .privacy-request .privacy-message {max-width:390px !important;margin:auto !important;padding:0 !important;color:#253c33 !important;font-family:Georgia,serif !important;font-size:clamp(14px,4vw,18px) !important;line-height:1.8 !important;}
+19501: .privacy-request .privacy-message > span {white-space:normal !important;}
+19502: .privacy-request .section-copy,.privacy-request .privacy-note {color:#35463e !important;line-height:1.7 !important;}
+19503: @media(min-width:700px){.rsvp::before {inset:18px max(18px,calc((100% - 580px)/2));}.rsvp-option {min-height:112px !important;}}
+19504: @media(max-width:370px){.rsvp-option {grid-template-columns:49px minmax(0,1fr) 14px !important;gap:10px !important;padding:13px 12px !important;}.rsvp-option-icon {width:46px !important;height:46px !important;}.rsvp-option strong {font-size:19px !important;}.rsvp-option small {font-size:11px !important;}.privacy-request .privacy-message {font-size:14px !important;}}
+19505: @media(prefers-reduced-motion:reduce){.rsvp-option {transition:none !important;}}
+19506: 
+19507: 
+19508: /* RSVP BOTANICAL V2 — scoped visual corrections */
+19509: .rsvp { position:relative !important; overflow:hidden !important; padding:64px 20px 58px !important; background:radial-gradient(ellipse at 50% 20%,#1b4d39 0%,#103a2b 48%,#092a20 100%) !important; }
+19510: .rsvp::before { inset:12px !important; z-index:0 !important; border:1px solid rgba(224,184,111,.52) !important; border-radius:105px 105px 28px 28px !important; box-shadow:inset 0 0 0 5px rgba(226,183,105,.045); }
+19511: .rsvp::after { content:'❦       ❦'; white-space:pre; position:absolute; top:21px; left:0; right:0; text-align:center; font:36px Georgia,serif; letter-spacing:100px; color:rgba(220,177,107,.38); pointer-events:none; }
+19512: .rsvp-inner { position:relative !important; z-index:1 !important; max-width:440px !important; margin:0 auto !important; }
+19513: .rsvp-monogram { margin:10px auto 13px !important; }
+19514: .rsvp-heading-icon { margin-bottom:14px !important; }
+19515: .rsvp .eyebrow { margin-bottom:15px !important; color:#e8c990 !important; font-size:12px !important; letter-spacing:.26em !important; }
+19516: .rsvp .section-copy { margin:0 auto !important; max-width:345px !important; font-size:17px !important; line-height:1.65 !important; }
+19517: .rsvp-divider { margin:19px auto !important; }
+19518: .rsvp-deadline { display:block !important; max-width:390px !important; margin:0 auto 22px !important; padding:17px 18px !important; border:1px solid rgba(223,190,129,.58) !important; border-radius:20px !important; background:rgba(242,228,192,.09) !important; color:#f5e9d2 !important; font-size:14px !important; line-height:1.65 !important; text-align:center !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.08); }
+19519: .rsvp-deadline span { color:#eac58b !important; display:inline-block; margin-bottom:5px; font-size:12px !important; letter-spacing:.10em; }
+19520: .rsvp-choice { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:13px !important; margin:0 !important; }
+19521: .rsvp-option { width:100% !important; box-sizing:border-box !important; display:grid !important; grid-template-columns:54px minmax(0,1fr) 17px !important; grid-template-rows:1fr !important; align-items:center !important; column-gap:13px !important; min-height:91px !important; padding:13px 16px !important; border-radius:25px !important; text-align:left !important; }
+19522: .rsvp-option-icon { grid-column:1 !important; grid-row:1 !important; width:49px !important; height:49px !important; display:flex !important; align-items:center !important; justify-content:center !important; }
+19523: .rsvp-option-icon svg { width:28px !important; height:28px !important; }
+19524: .rsvp-option-text { grid-column:2; grid-row:1; display:flex; flex-direction:column; gap:5px; min-width:0; }
+19525: .rsvp-option strong { display:block !important; font-size:clamp(18px,5vw,24px) !important; line-height:1.16 !important; }
+19526: .rsvp-option small { display:block !important; margin:0 !important; font:12px/1.4 system-ui,sans-serif !important; letter-spacing:0 !important; }
+19527: .rsvp-option::after { grid-column:3 !important; grid-row:1 !important; align-self:center !important; font-size:29px !important; }
+19528: .rsvp-option[data-rsvp="no"] { background:linear-gradient(135deg,#fffdf7,#eadfc9) !important; }
+19529: .privacy-request { padding:67px 24px 76px !important; }
+19530: .privacy-request::before,.privacy-request::after { font-size:150px !important; color:rgba(158,112,53,.19) !important; }
+19531: .privacy-request::before { top:5px !important; left:-30px !important; }
+19532: .privacy-request::after { bottom:-20px !important; right:-25px !important; }
+19533: .privacy-request .privacy-inner { position:relative; z-index:1; }
+19534: .privacy-request .privacy-icon { width:82px !important; height:82px !important; margin-bottom:23px !important; }
+19535: .privacy-request .eyebrow { margin-bottom:13px !important; }
+19536: .privacy-request .section-title { font-size:clamp(34px,9vw,47px) !important; margin-bottom:15px !important; }
+19537: .privacy-request .privacy-divider { margin:15px auto 22px !important; }
+19538: .privacy-request .privacy-message { max-width:360px !important; font-size:clamp(15px,4vw,18px) !important; line-height:1.75 !important; }
+19539: .privacy-request .privacy-message span { display:block; margin-bottom:6px; }
+19540: @media(max-width:370px) { .rsvp {padding:59px 18px 54px !important;} .rsvp::after {letter-spacing:65px;font-size:28px;} .rsvp-option {grid-template-columns:44px minmax(0,1fr) 13px !important;gap:10px !important;min-height:85px !important;padding:12px 13px !important;} .rsvp-option-icon {width:41px !important;height:41px !important;} .rsvp-option strong {font-size:18px !important;} .rsvp-option small {font-size:11px !important;} .rsvp-deadline {font-size:13px !important;} }
+19541: @media(min-width:700px) { .rsvp {padding:75px 24px 72px !important;} .rsvp::before {inset:15px max(20px,calc((100% - 590px)/2)) !important;} }
+19542: 
+19543: 
+19544: /* RSVP BOTANICAL V2 MOBILE COMPACT PATCH */
+19545: @media(max-width:699px){
+19546:   .rsvp { height:auto !important; min-height:0 !important; max-height:none !important; padding:35px 20px 35px !important; display:block !important; }
+19547:   .rsvp::before { inset:9px 12px !important; border-radius:78px 78px 24px 24px !important; }
+19548:   .rsvp::after { top:11px !important; font-size:25px !important; letter-spacing:65px !important; }
+19549:   .rsvp-inner { height:auto !important; min-height:0 !important; max-height:none !important; padding:0 !important; margin:0 auto !important; }
+19550:   .rsvp-monogram { margin:0 auto 7px !important; }
+19551:   .rsvp-monogram span { font-size:29px !important; }
+19552:   .rsvp-heading-icon { margin:0 auto 7px !important; }
+19553:   .rsvp .eyebrow { margin:0 auto 10px !important; }
+19554:   .rsvp .section-copy { font-size:clamp(15px,4.3vw,18px) !important; line-height:1.45 !important; }
+19555:   .rsvp-divider { margin:12px auto 14px !important; }
+19556:   .rsvp-deadline { margin:0 auto 15px !important; padding:12px 13px !important; font-size:13px !important; line-height:1.48 !important; border-radius:17px !important; }
+19557:   .rsvp-deadline span { margin-bottom:2px !important; }
+19558:   .rsvp-choice { gap:10px !important; }
+19559:   .rsvp-option { min-height:73px !important; padding:10px 13px !important; border-radius:21px !important; grid-template-columns:43px minmax(0,1fr) 14px !important; column-gap:10px !important; }
+19560:   .rsvp-option-icon { width:40px !important; height:40px !important; }
+19561:   .rsvp-option-icon svg { width:24px !important; height:24px !important; }
+19562:   .rsvp-option strong { font-size:clamp(17px,4.6vw,21px) !important; }
+19563:   .rsvp-option small { font-size:11px !important; }
+19564:   .rsvp-option::after { font-size:25px !important; }
+19565: }
+19566: 
+19567: /* RSVP MOBILE TYPOGRAPHY AND SPACING V3 */
+19568: @media (max-width:699px) {
+19569:   .rsvp {height:auto !important; min-height:0 !important; max-height:none !important; padding:27px 18px 28px !important;}
+19570:   .rsvp::before {inset:8px 12px !important; border-radius:58px 58px 22px 22px !important;}
+19571:   .rsvp::after {top:8px !important; font-size:18px !important; letter-spacing:45px !important; opacity:.55 !important;}
+19572:   .rsvp-inner {height:auto !important; min-height:0 !important; max-height:none !important; padding:0 4px !important; margin:0 auto !important;}
+19573:   .rsvp-monogram {margin:0 auto 4px !important; font-size:15px !important; line-height:1.1 !important;}
+19574:   .rsvp-monogram span {font-size:26px !important;}
+19575:   .rsvp-heading-icon {margin:0 auto 5px !important;}
+19576:   .rsvp-heading-icon svg {width:25px !important; height:25px !important;}
+19577:   .rsvp .eyebrow {font-size:10px !important; letter-spacing:.21em !important; margin:0 auto 9px !important;}
+19578:   .rsvp .section-copy {font-size:clamp(14px,3.8vw,16px) !important; line-height:1.42 !important; max-width:310px !important; margin:0 auto !important;}
+19579:   .rsvp-divider {margin:11px auto 12px !important;}
+19580:   .rsvp-deadline {max-width:345px !important; padding:10px 13px !important; margin:0 auto 13px !important; border-radius:16px !important; font-size:12px !important; line-height:1.45 !important;}
+19581:   .rsvp-deadline span {font-size:11px !important; margin-bottom:2px !important;}
+19582:   .rsvp-form {margin:0 !important; padding:0 !important;}
+19583:   .rsvp-choice {grid-template-columns:minmax(0,1fr) !important; gap:9px !important; margin:0 auto !important; max-width:340px !important;}
+19584:   .rsvp-option {box-sizing:border-box !important; min-height:66px !important; padding:9px 12px !important; border-radius:17px !important; grid-template-columns:36px minmax(0,1fr) 12px !important; grid-template-rows:1fr !important; column-gap:10px !important; border-width:1.5px !important;}
+19585:   .rsvp-option-icon {width:34px !important; height:34px !important; margin:0 !important;}
+19586:   .rsvp-option-icon svg {width:22px !important; height:22px !important;}
+19587:   .rsvp-option-text {gap:2px !important;}
+19588:   .rsvp-option strong {font-size:clamp(15px,4.1vw,18px) !important; line-height:1.2 !important;}
+19589:   .rsvp-option small {font-size:10.5px !important; line-height:1.25 !important;}
+19590:   .rsvp-option::after {font-size:22px !important;}
+19591:   .rsvp-details:not([hidden]), .rsvp-success:not([hidden]) {margin-top:13px !important;}
+19592:   .privacy-request {padding:39px 20px 46px !important;}
+19593:   .privacy-request .privacy-icon {width:62px !important; height:62px !important; margin-bottom:12px !important;}
+19594:   .privacy-request .privacy-icon svg {width:34px !important; height:34px !important;}
+19595:   .privacy-request .eyebrow {font-size:10px !important; margin-bottom:8px !important;}
+19596:   .privacy-request .section-title {font-size:clamp(27px,7.2vw,35px) !important; margin-bottom:10px !important;}
+19597:   .privacy-request .privacy-divider {margin:10px auto 14px !important;}
+19598:   .privacy-request .privacy-message {font-size:clamp(13px,3.5vw,15px) !important; line-height:1.55 !important;}
+19599:   .privacy-request .privacy-message span {margin-bottom:4px !important;}
+19600: }
+19601: 
+19602: 
+19603: 
+19604: /* STEP 9L — CONSOLIDATED ROYAL INVITATION SUITE */
+19605: 
+19606: .events.events-deck-ready .wedding-card-deck {
+19607:   height: clamp(495px, 130vw, 570px) !important;
+19608: }
+19609: 
+19610: .events.events-deck-ready .wedding-card-deck > .event {
+19611:   padding: 28px 19px 24px !important;
+19612: }
+19613: 
+
+===== templates/invitation.html =====
+
+---
+227: 
+228:       <!-- {{EVENTS_COMPONENT}} -->
+229: 
+230: 
+231:       <!-- ======================================
+232:            WALIMA RSVP
+233:       ======================================= -->
+234:       <section class="rsvp" id="rsvp">
+235:         <div class="rsvp-inner">
+236: 
+237:           <div class="rsvp-monogram" aria-hidden="true">
+238:             <span>M</span><i>&amp;</i><span>U</span>
+239:           </div>
+240: 
+241:           <div class="rsvp-heading-icon" aria-hidden="true">
+242:             <svg viewBox="0 0 24 24">
+243:               <rect x="3" y="5" width="18" height="14" rx="2"/>
+244:               <path d="M4 7l8 6 8-6"/>
+245:             </svg>
+246:           </div>
+247: 
+248:           <div class="eyebrow">Kindly Respond</div>
+249: 
+250:           <p class="section-copy">
+251:             We would be delighted to have you with us for our Walima celebration.
+252:           </p>
+253: 
+254:           <div class="rsvp-divider" aria-hidden="true">
+255:             <span></span><b>✦</b><span></span>
+256:           </div>
+257: 
+258: 
+259:           <div class="rsvp-deadline" id="rsvp-deadline">
+260:             <span>✦ A Kind Note</span><br />
+261:             Kindly confirm your attendance through RSVP to help us make
+262:             comfortable arrangements for our guests.
+263:           </div>
+264: 
+265:           <form class="rsvp-form" id="rsvp-form">
+266: 
+267:             <div class="rsvp-choice" role="group" aria-label="Attendance">
+268: 
+269:               <button type="button" class="rsvp-option" data-rsvp="yes">
+270:                 <span class="rsvp-option-icon" aria-hidden="true">
+271:                   <svg viewBox="0 0 24 24">
+272:                     <circle cx="12" cy="12" r="9"/>
+273:                     <path d="M8 12.5l2.5 2.5L16 9.5"/>
+274:                   </svg>
+275:                 </span>
+276:                 <span class="rsvp-option-text"><strong>Yes, InshaAllah</strong><small>I will be attending</small></span>
+277:               </button>
+278: 
+279:               <button type="button" class="rsvp-option" data-rsvp="no">
+280:                 <span class="rsvp-option-icon" aria-hidden="true">
+281:                   <svg viewBox="0 0 24 24">
+282:                     <circle cx="12" cy="12" r="9"/>
+283:                     <path d="M9 9l6 6"/>
+284:                     <path d="M15 9l-6 6"/>
+285:                   </svg>
+286:                 </span>
+287:                 <span class="rsvp-option-text"><strong>Unable to Attend</strong><small>I won't be able to attend</small></span>
+288:               </button>
+289: 
+290:             </div>
+291: 
+292:             <div class="rsvp-details" id="rsvp-details" hidden>
+293: 
+294:               <label class="rsvp-field">
+295:                 <span>Your Name</span>
+296:                 <input
+297:                   type="text"
+298:                   id="rsvp-name"
+299:                   name="name"
+300:                   autocomplete="name"
+301:                   placeholder="Enter your name"
+302:                 />
+303:               </label>
+304: 
+305:               <label class="rsvp-field rsvp-guests-field">
+306:                 <span>Number of Guests</span>
+307: 
+308:                 <select id="rsvp-guests" name="guests">
+309:                   <option value="1">1 Guest</option>
+310:                   <option value="2">2 Guests</option>
+311:                   <option value="3">3 Guests</option>
+312:                   <option value="4">4 Guests</option>
+313:                   <option value="5">5 Guests</option>
+314:                   <option value="6">6 Guests</option>
+315:                   <option value="more">More...</option>
+316:                 </select>
+317: 
+318:                 <input
+319:                   type="number"
+320:                   id="rsvp-custom-guests"
+321:                   min="7"
+322:                   inputmode="numeric"
+323:                   placeholder="Enter number of guests"
+324:                   hidden
+325:                 />
+326:               </label>
+327: 
+328:               <button type="submit" class="rsvp-submit">
+329:                 Confirm RSVP
+330:                 <span aria-hidden="true">→</span>
+331:               </button>
+332: 
+333:             </div>
+334:           </form>
+335: 
+336:           <div
+337:             class="rsvp-success"
+338:             id="rsvp-success"
+339:             role="status"
+340:             hidden
+341:           ></div>
+342: 
+343:         </div>
+344:       </section>
+345: 
+346: 
+347:       <!-- ======================================
+348:            PRIVACY REQUEST
+349:       ======================================= -->
+350:       <section class="privacy-request" aria-labelledby="privacy-title">
+351:         <div class="privacy-inner">
+352: 
+353:           <div class="privacy-icon" aria-hidden="true">
+354:             <svg viewBox="0 0 48 48" role="presentation">
+355:               <path d="M15 14.5l2.8-4h12.4l2.8 4h4.5a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4h-27a4 4 0 0 1-4-4v-15a4 4 0 0 1 4-4H15Z"/>
+356:               <circle cx="24" cy="25.5" r="7"/>
+357:               <path class="privacy-slash" d="M8 8l32 32"/>
+358:             </svg>
+359:           </div>
+360: 
+361:           <div class="eyebrow">With Love &amp; Respect</div>
+362: 
+363:           <h2 class="section-title" id="privacy-title">
+364:             A Gentle Request
+
+---
+379: 
+380: 
+381:       <!-- ======================================
+382:            FAMILY & RECEIVING
+383:       ======================================= -->
+384:       <section class="receiving-section" aria-labelledby="receiving-title">
+385:         <div class="receiving-inner">
+386: 
+387:           <div class="receiving-kicker">With Compliments</div>
+388: 
+389:           <h2 class="receiving-title" id="receiving-title">Our Family</h2>
+390: 
+391:           <div class="receiving-gold-rule" aria-hidden="true">
+392:             <span></span><b>✦</b><span></span>
+393:           </div>
+394: 
+395:           <div class="family-elders">
+396:             <span class="family-label">Family Elders</span>
+397: 
+398:             <div class="elder-names">
+
+---
+471: 
+472:     <!-- ======================================
+473:          PHOTOGRAPHY PRIVACY REQUEST MODAL
+474:     ======================================= -->
+475:     <div
+476:       class="privacy-modal"
+477:       id="privacy-modal"
+478:       role="dialog"
+479:       aria-modal="true"
+480:       aria-labelledby="privacy-modal-title"
+481:       aria-describedby="privacy-modal-message"
+482:       hidden
+483:     >
+484:       <div class="privacy-modal-backdrop" data-privacy-close></div>
+485: 
+486:       <div class="privacy-modal-card">
+487:         <button
+488:           class="privacy-modal-close"
+489:           type="button"
+490:           aria-label="Close privacy request"
+491:           data-privacy-close
+492:         >
+493:           &times;
+494:         </button>
+495: 
+496:         <div class="privacy-modal-monogram" aria-hidden="true">
+497:           M <span>&amp;</span> U
+498:         </div>
+499: 
+500:         <div class="privacy-modal-icon" aria-hidden="true">
+501:           <svg viewBox="0 0 48 48">
+502:             <path d="M7 16h8l3-5h12l3 5h8a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z"></path>
+503:             <circle cx="24" cy="28" r="8"></circle>
+504:             <path d="M8 8l32 32"></path>
+505:           </svg>
+506:         </div>
+507: 
+508:         <div class="privacy-modal-eyebrow">A Kind Request</div>
+509: 
+510:         <h2 id="privacy-modal-title">
+511:           Please Help Us Keep
+512:           <strong>This Moment Private</strong>
+513:         </h2>
+514: 
+515:         <div class="privacy-modal-divider" aria-hidden="true">
+516:           <span></span>
+517:           <b>✦</b>
+518:           <span></span>
+519:         </div>
+520: 
+521:         <p id="privacy-modal-message">
+522:           We kindly request our valued guests to avoid taking photos or
+523:           videos of the Bride &amp; Groom without permission.
+524:         </p>
+525: 
+526:         <p class="privacy-modal-message-secondary">
+527:           Your presence, prayers, and respect mean more to us than any
+528:           photograph. Please honour our privacy and help us preserve the
+529:           dignity of this special occasion.
+530:         </p>
+531: 
+532:         <div class="privacy-modal-note">
+533:           Your respect protects both your dignity and ours.
+534:         </div>
+535: 
+536:         <button class="privacy-modal-accept" type="button" data-privacy-close>
+537:           I Understand &amp; Respect This Request
+538:         </button>
+539: 
+540:         <div class="privacy-modal-flourish" aria-hidden="true">❦</div>
+541:       </div>
+542:     </div>
+543: 
+544: 
+545:     <!-- ======================================
+546:          THANK YOU + RSVP REMINDER MODAL
+547:     ======================================= -->
+548:     <div
+549:       class="rsvp-reminder-modal"
+550:       id="rsvp-reminder-modal"
+551:       role="dialog"
+552:       aria-modal="true"
+553:       aria-labelledby="rsvp-reminder-title"
+554:       hidden
+555:     >
+556:       <div class="rsvp-reminder-backdrop" data-rsvp-reminder-close></div>
+557: 
+558:       <div class="rsvp-reminder-card">
+559:         <button
+560:           class="rsvp-reminder-close"
+561:           type="button"
+562:           aria-label="Close"
+563:           data-rsvp-reminder-close
+564:         >
+565:           &times;
+566:         </button>
+567: 
+568:         <div class="rsvp-reminder-monogram" aria-hidden="true">
+569:           M <span>&amp;</span> U
+570:         </div>
+571: 
+572:         <div class="rsvp-reminder-icon" aria-hidden="true">
+573:           <svg viewBox="0 0 48 48">
+574:             <path d="M24 41S8 31.5 8 18.5C8 12.7 12.2 9 17 9c3 0 5.6 1.6 7 4 1.4-2.4 4-4 7-4 4.8 0 9 3.7 9 9.5C40 31.5 24 41 24 41Z"></path>
+575:             <path d="m18 24 4 4 8-9"></path>
+576:           </svg>
+577:         </div>
+578: 
+579:         <div class="rsvp-reminder-eyebrow">Thank You</div>
+580: 
+581:         <h2 id="rsvp-reminder-title">
+582:           We Hope to Celebrate
+583:           <strong>With You</strong>
+584:         </h2>
+585: 
+586:         <div class="rsvp-reminder-divider" aria-hidden="true">
+587:           <span></span>
+588:           <b>✦</b>
+589:           <span></span>
+590:         </div>
+591: 
+592:         <p class="rsvp-reminder-lead">
+593:           Your presence would make our celebration even more meaningful.
+594:         </p>
+595: 
+596:         <p class="rsvp-reminder-copy">
+597:           To help us prepare thoughtfully for our guests, kindly confirm
+598:           your attendance through the RSVP section.
+599:         </p>
+600: 
+601:         <div class="rsvp-reminder-note">
+602:           Your response will help us make the necessary arrangements
+603:           for everyone’s comfort.
+604:         </div>
+605: 
+606:         <button class="rsvp-reminder-action" type="button">
+607:           Confirm My RSVP
+608:         </button>
+609: 
+610:         <button
+611:           class="rsvp-reminder-later"
+612:           type="button"
+613:           data-rsvp-reminder-close
+614:         >
+615:           Close
+616:         </button>
+617: 
+618:         <div class="rsvp-reminder-flourish" aria-hidden="true">❦</div>
+619:       </div>
+620:     </div>
+621: 
+622: 
+623: 
+624:     <!-- EVENT DAY QUICK PANEL -->
+625:     <aside
+626:       class="event-day-panel"
+627:       id="event-day-panel"
+628:       aria-live="polite"
+629:       hidden>
+630: 
+631:       <button
+632:         class="event-day-close"
+
+===== public/invitation.js =====
+
+---
+1915: /* =========================================================
+1916:    END-OF-INVITATION — PHOTOGRAPHY PRIVACY MODAL
+1917: ========================================================= */
+1918: 
+1919: (() => {
+1920:   const modal = document.getElementById("privacy-modal");
+1921:   const finalSection = document.querySelector(".final-closing");
+1922: 
+1923:   if (!modal || !finalSection) return;
+1924: 
+1925:   let hasShown = false;
+1926: 
+1927:   const openModal = () => {
+1928:     if (hasShown) return;
+1929: 
+1930:     hasShown = true;
+1931:     modal.hidden = false;
+1932:     document.body.classList.add("privacy-modal-open");
+1933: 
+1934:     const closeButton = modal.querySelector(".privacy-modal-close");
+1935: 
+1936:     requestAnimationFrame(() => {
+1937:       requestAnimationFrame(() => {
+1938:         modal.classList.add("is-visible");
+1939:         closeButton?.focus();
+1940:       });
+1941:     });
+1942:   };
+1943: 
+1944:   const closeModal = () => {
+1945:     modal.classList.remove("is-visible");
+1946: 
+1947:     window.setTimeout(() => {
+1948:       modal.hidden = true;
+1949:       document.body.classList.remove("privacy-modal-open");
+1950:     }, 550);
+1951:   };
+1952: 
+1953:   modal.querySelectorAll("[data-privacy-close]").forEach((element) => {
+1954:     element.addEventListener("click", closeModal);
+1955:   });
+1956: 
+1957:   document.addEventListener("keydown", (event) => {
+1958:     if (event.key === "Escape" && !modal.hidden) {
+1959:       closeModal();
+1960:     }
+1961:   });
+1962: 
+1963:   const observer = new IntersectionObserver(
+
+---
+1980: /* =========================================================
+1981:    THANK YOU + RSVP REMINDER FLOW
+1982: ========================================================= */
+1983: 
+1984: (() => {
+1985:   const privacyModal = document.getElementById("privacy-modal");
+1986:   const reminderModal = document.getElementById("rsvp-reminder-modal");
+1987:   const privacyAccept = document.querySelector(".privacy-modal-accept");
+1988:   const rsvpAction = document.querySelector(".rsvp-reminder-action");
+1989:   const rsvpSection = document.getElementById("rsvp");
+1990: 
+1991:   if (!privacyModal || !reminderModal) return;
+1992: 
+1993:   let reminderTimer = null;
+1994: 
+1995:   const openReminder = () => {
+1996:     reminderModal.hidden = false;
+1997:     document.body.classList.add("rsvp-reminder-open");
+1998: 
+1999:     requestAnimationFrame(() => {
+2000:       requestAnimationFrame(() => {
+2001:         reminderModal.classList.add("is-visible");
+
+---
+2303: 
+2304: (() => {
+2305: 
+2306:   const modal =
+2307:     document.getElementById(
+2308:       "rsvp-reminder-modal"
+2309:     );
+2310: 
+2311:   if (!modal) return;
+2312: 
+2313: 
+2314:   let saved = null;
+2315: 
+2316:   function readSavedRsvp() {
+2317:     try {
+2318:       return JSON.parse(
+2319:         localStorage.getItem(
+2320:           "merajUroojWalimaRsvp"
+2321:         ) || "null"
+2322:       );
