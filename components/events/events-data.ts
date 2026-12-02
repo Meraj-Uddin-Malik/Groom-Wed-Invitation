@@ -18,7 +18,7 @@ export const weddingEvents: WeddingEvent[] = [
     id: "nikkah",
     name: "Nikkah",
     date: "Friday, 08 January 2027",
-    venue: "Bride's Residence",
+    venue: "Muhammad Basheer House",
     theme: {
       background: "pearl-ivory",
       accent: "antique-gold",
@@ -33,7 +33,7 @@ export const weddingEvents: WeddingEvent[] = [
     id: "mehndi",
     name: "Mehndi",
     date: "Saturday, 09 January 2027",
-    venue: "AG Malik Residence",
+    venue: "AG Malik House",
     theme: {
       background: "dusty-rose",
       accent: "burgundy",
@@ -48,14 +48,14 @@ export const weddingEvents: WeddingEvent[] = [
     id: "baraat",
     name: "Baraat",
     date: "Sunday, 10 January 2027",
-    venue: "AGM Home",
+    // venue: "AGM House",
     theme: {
       background: "champagne",
       accent: "royal-bronze",
     },
-    schedule: [
-      { time: "9:30 AM", activity: "Gathering" },
-      { time: "10:00 AM", activity: "Departure" },
+    // schedule: [
+    //   { time: "9:30 AM", activity: "Gathering" },
+    //   { time: "10:00 AM", activity: "Departure" },
     ],
   },
   {
