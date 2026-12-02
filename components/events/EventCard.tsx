@@ -5,9 +5,9 @@ type EventCardProps = {
 };
 
 const locations: Record<WeddingEvent["id"], string> = {
-  nikkah: "https://share.google/SKPDm5EXxf8Hwsqf4",
-  mehndi: "https://share.google/OZUVWHGfUYWQcO8fl",
-  baraat: "https://share.google/MfSJcMRSvYEYcz3ih",
+  // nikkah: "https://share.google/SKPDm5EXxf8Hwsqf4",
+  // mehndi: "https://share.google/OZUVWHGfUYWQcO8fl",
+  // baraat: "https://share.google/MfSJcMRSvYEYcz3ih",
   walima: "https://share.google/ZGDf7IdDX9hMAY7PF",
 };
 
