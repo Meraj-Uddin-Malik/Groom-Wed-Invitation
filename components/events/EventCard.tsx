@@ -13,8 +13,8 @@ const locations: Record<WeddingEvent["id"], string> = {
 
 const startTimes: Record<WeddingEvent["id"], string> = {
   nikkah: "6:00 PM",
-  mehndi: "6:45 PM",
-  baraat: "10:00 AM",
+  mehndi: "6:00 PM",
+  // baraat: "10:00 AM",
   walima: "12:00 PM",
 };
 
